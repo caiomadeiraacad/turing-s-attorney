@@ -1,12 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bu8muuj2fkrln"]
 
 [ext_resource type="Script" uid="uid://demms3tchpq4x" path="res://game/scripts/location.gd" id="1_location"]
-[ext_resource type="Texture2D" path="res://game/scenes/locations/corredor/corredor.svg" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://bhifmvx1yg5qi" path="res://game/scenes/locations/corredor/corredor.svg" id="2_bg"]
 [ext_resource type="Script" uid="uid://sqisom7qbg0p" path="res://game/scripts/hotspot.gd" id="3_hotspot"]
-[ext_resource type="Texture2D" uid="uid://ldftq0bewmhk" path="res://assets/kenney_cursor-pack/PNG/Outline/Default/gauntlet_open.png" id="4_hand"]
 [ext_resource type="Script" uid="uid://nvjkgra5sq1n" path="res://game/scripts/exit_arrow.gd" id="5_arrow"]
 
-[node name="Corredor" type="Control"]
+[node name="Corredor" type="Control" unique_id=1124090393]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,7 +16,7 @@ script = ExtResource("1_location")
 enter_timeline = "res://game/dialogic/timelines/corredor_entrada.dtl"
 enter_timeline_once = true
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=124756234]
 layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
@@ -25,58 +24,75 @@ mouse_filter = 2
 texture = ExtResource("2_bg")
 expand_mode = 1
 
-[node name="ToPortaria" type="Button" parent="."]
+[node name="ToPortaria" type="Button" parent="." unique_id=225922789]
 layout_mode = 0
 offset_left = 70.0
 offset_top = 170.0
 offset_right = 270.0
 offset_bottom = 532.0
 script = ExtResource("5_arrow")
-target_scene = "res://game/scenes/locations/lobby/lobby.tscn"
 direction = 0
+target_scene = "res://game/scenes/locations/lobby/lobby.tscn"
 
-[node name="Porta" type="Button" parent="."]
+[node name="Porta" type="Button" parent="." unique_id=294073970]
 layout_mode = 0
 offset_left = 520.0
 offset_top = 150.0
 offset_right = 760.0
 offset_bottom = 532.0
 focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 flat = true
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("3_hotspot")
 timeline = "res://game/dialogic/timelines/porta.dtl"
-icon_texture = ExtResource("4_hand")
-proportions = Vector2(32, 32)
-hotspot = Vector2(9, 4)
 
-[node name="OlhoMagico" type="Button" parent="."]
+[node name="OlhoMagico" type="Button" parent="." unique_id=479060198]
 layout_mode = 0
 offset_left = 610.0
 offset_top = 246.0
 offset_right = 670.0
 offset_bottom = 306.0
 focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 flat = true
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("3_hotspot")
 timeline = "res://game/dialogic/timelines/olho_magico.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/olho_magico_visto.dtl"
 flag = "viu_olho_magico"
-icon_texture = ExtResource("4_hand")
-proportions = Vector2(32, 32)
-hotspot = Vector2(9, 4)
+kind = 1
 
-[node name="Tapete" type="Button" parent="."]
+[node name="Tapete" type="Button" parent="." unique_id=1992290774]
 layout_mode = 0
 offset_left = 468.0
 offset_top = 590.0
 offset_right = 830.0
 offset_bottom = 672.0
 focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 flat = true
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("3_hotspot")
 timeline = "res://game/dialogic/timelines/tapete.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/tapete_vazio.dtl"
 flag = "pegou_chave"
-icon_texture = ExtResource("4_hand")
-proportions = Vector2(32, 32)
-hotspot = Vector2(9, 4)
+kind = 1

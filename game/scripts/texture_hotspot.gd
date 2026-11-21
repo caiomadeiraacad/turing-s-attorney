@@ -11,12 +11,10 @@ extends TextureRect
 @export var required_flag: String = ""
 ## Desativa depois da primeira conversa bem-sucedida.
 @export var one_shot: bool = false
-## Desenho do cursor enquanto o ponteiro está sobre este controle.
-@export var icon_texture: Texture2D
-## Largura e altura do cursor, em pixels.
-@export var proportions: Vector2 = Vector2(64, 64)
-## Ponto de clique, em pixels de [member icon_texture]. Escala junto com [member proportions].
-@export var hotspot: Vector2 = Vector2.ZERO
+## Normal mostra a mão aberta. Investigação mostra a lupa.
+@export var kind: InteractionCursor.Kind = InteractionCursor.Kind.NORMAL
+## Multiplica o tamanho base do cursor deste tipo. 1 mantém o tamanho base.
+@export_range(0.5, 2.0, 0.05, "or_less", "or_greater") var cursor_scale: float = 1.0
 
 var _hovered := false
 var _used := false
@@ -88,27 +86,4 @@ func _set_hovered(value: bool) -> void:
 
 
 func _update_cursor() -> void:
-	if _hovered and _active and icon_texture != null:
-		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		Input.set_custom_mouse_cursor(_scaled_cursor(), Input.CURSOR_POINTING_HAND, _scaled_hotspot())
-		return
-	mouse_default_cursor_shape = Control.CURSOR_ARROW
-
-
-func _scaled_cursor() -> Texture2D:
-	var image := icon_texture.get_image()
-	var target := Vector2i(maxi(roundi(proportions.x), 1), maxi(roundi(proportions.y), 1))
-	if image.get_size() == target:
-		return icon_texture
-	image.resize(target.x, target.y, Image.INTERPOLATE_NEAREST)
-	return ImageTexture.create_from_image(image)
-
-
-func _scaled_hotspot() -> Vector2:
-	var source := icon_texture.get_size()
-	if source.x <= 0.0 or source.y <= 0.0:
-		return hotspot
-	return Vector2(
-		hotspot.x * proportions.x / source.x,
-		hotspot.y * proportions.y / source.y
-	)
+	InteractionCursor.apply(self, kind, cursor_scale, _hovered and _active)

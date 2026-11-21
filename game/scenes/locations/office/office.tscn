@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://demms3tchpq4x" path="res://game/scripts/location.gd" id="1_4nroa"]
 [ext_resource type="Texture2D" uid="uid://6gt1k0g4tqaq" path="res://game/scenes/locations/office/office.jpg" id="2_y8b0s"]
 [ext_resource type="Script" uid="uid://sqisom7qbg0p" path="res://game/scripts/hotspot.gd" id="3_0c8c6"]
-[ext_resource type="Texture2D" uid="uid://ldftq0bewmhk" path="res://assets/kenney_cursor-pack/PNG/Outline/Default/gauntlet_open.png" id="4_mt8l5"]
 [ext_resource type="Script" uid="uid://nvjkgra5sq1n" path="res://game/scripts/exit_arrow.gd" id="5_cggst"]
 [ext_resource type="Script" uid="uid://conq62uw3fxnr" path="res://game/scripts/note_interaction.gd" id="6_note"]
 [ext_resource type="Script" uid="uid://b8hxfa5fhhjx4" path="res://game/resources/note_page.gd" id="7_page"]
@@ -62,13 +61,18 @@ offset_left = 531.0
 offset_top = 433.0
 offset_right = 995.0
 offset_bottom = 595.0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("3_0c8c6")
 timeline = "uid://clhjbh7yv2d8k"
 timeline_if_flag = "res://game/dialogic/timelines/mesa_vazia.dtl"
 flag = "pegou_dossie"
-icon_texture = ExtResource("4_mt8l5")
-proportions = Vector2(32, 32)
-hotspot = Vector2(9, 4)
 
 [node name="DeskNote" type="Button" parent="." unique_id=1241111701]
 layout_mode = 1
@@ -77,16 +81,20 @@ offset_top = 468.0
 offset_right = 520.0
 offset_bottom = 580.0
 focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 icon = ExtResource("10_dossie")
 flat = true
+icon_alignment = 1
 expand_icon = true
 script = ExtResource("6_note")
 pages = Array[ExtResource("7_page")]([SubResource("Resource_page1"), SubResource("Resource_page2")])
 required_flag = "pegou_dossie"
 read_flag = "leu_dossie"
-icon_texture = ExtResource("4_mt8l5")
-proportions = Vector2(32, 32)
-hotspot = Vector2(9, 4)
 
 [node name="ToLobby" type="Button" parent="." unique_id=1003495903]
 layout_mode = 1

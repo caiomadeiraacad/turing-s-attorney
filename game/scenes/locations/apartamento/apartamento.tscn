@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://demms3tchpq4x" path="res://game/scripts/location.gd" id="1_location"]
 [ext_resource type="Texture2D" uid="uid://bps5kpnalvsqj" path="res://game/scenes/locations/apartamento/apartamento.svg" id="2_bg"]
 [ext_resource type="Script" uid="uid://sqisom7qbg0p" path="res://game/scripts/hotspot.gd" id="3_hotspot"]
-[ext_resource type="Texture2D" uid="uid://ldftq0bewmhk" path="res://assets/kenney_cursor-pack/PNG/Outline/Default/gauntlet_open.png" id="4_hand"]
 [ext_resource type="Script" uid="uid://xovcehd60trc" path="res://game/scripts/scene_exit.gd" id="5_exit"]
 
 [node name="Apartamento" type="Control" unique_id=1855418528]
@@ -35,57 +34,72 @@ focus_mode = 0
 flat = true
 script = ExtResource("5_exit")
 target_scene = "res://game/scenes/locations/corredor/corredor.tscn"
-icon_texture = ExtResource("4_hand")
-proportions = Vector2(32, 32)
-hotspot = Vector2(9, 4)
 
-[node name="DobradicaSuperior" type="Button" parent="."]
+[node name="DobradicaSuperior" type="Button" parent="." unique_id=539236895]
 layout_mode = 0
 offset_left = 66.0
 offset_top = 172.0
 offset_right = 90.0
 offset_bottom = 218.0
 focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 flat = true
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("3_hotspot")
 timeline = "res://game/dialogic/timelines/dobradicas.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/dobradicas_vistas.dtl"
 flag = "viu_dobradicas"
-icon_texture = ExtResource("4_hand")
-proportions = Vector2(32, 32)
-hotspot = Vector2(9, 4)
+kind = 1
 
-[node name="DobradicaMeio" type="Button" parent="."]
+[node name="DobradicaMeio" type="Button" parent="." unique_id=1711832985]
 layout_mode = 0
 offset_left = 66.0
 offset_top = 306.0
 offset_right = 90.0
 offset_bottom = 352.0
 focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 flat = true
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("3_hotspot")
 timeline = "res://game/dialogic/timelines/dobradicas.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/dobradicas_vistas.dtl"
 flag = "viu_dobradicas"
-icon_texture = ExtResource("4_hand")
-proportions = Vector2(32, 32)
-hotspot = Vector2(9, 4)
+kind = 1
 
-[node name="DobradicaInferior" type="Button" parent="."]
+[node name="DobradicaInferior" type="Button" parent="." unique_id=968298182]
 layout_mode = 0
 offset_left = 66.0
 offset_top = 440.0
 offset_right = 90.0
 offset_bottom = 486.0
 focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 flat = true
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("3_hotspot")
 timeline = "res://game/dialogic/timelines/dobradicas.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/dobradicas_vistas.dtl"
 flag = "viu_dobradicas"
-icon_texture = ExtResource("4_hand")
-proportions = Vector2(32, 32)
-hotspot = Vector2(9, 4)
+kind = 1
 
 [node name="Computador" type="Button" parent="." unique_id=57797125]
 layout_mode = 0
@@ -94,14 +108,20 @@ offset_top = 236.0
 offset_right = 760.0
 offset_bottom = 380.0
 focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 flat = true
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("3_hotspot")
 timeline = "res://game/dialogic/timelines/computador.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/computador_visto.dtl"
 flag = "viu_computador"
-icon_texture = ExtResource("4_hand")
-proportions = Vector2(32, 32)
-hotspot = Vector2(9, 4)
+kind = 1
 
 [node name="Filtro" type="Button" parent="." unique_id=294110098]
 layout_mode = 0
@@ -110,11 +130,17 @@ offset_top = 276.0
 offset_right = 880.0
 offset_bottom = 520.0
 focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 flat = true
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("3_hotspot")
 timeline = "res://game/dialogic/timelines/filtro.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/filtro_visto.dtl"
 flag = "viu_filtro"
-icon_texture = ExtResource("4_hand")
-proportions = Vector2(32, 32)
-hotspot = Vector2(9, 4)
+kind = 1
