@@ -9,6 +9,8 @@ const INVESTIGATE_TEXTURE := preload("res://assets/kenney_cursor-pack/PNG/Outlin
 
 const NORMAL_SIZE := Vector2(40, 40)
 const INVESTIGATE_SIZE := Vector2(40, 40)
+## Escala em que a lupa de investigação nasce. 1 seria o tamanho base.
+const INVESTIGATE_SCALE := 0.8
 
 ## Ponto de clique na arte de 32px da luva aberta. Escala junto com o tamanho final.
 const NORMAL_HOTSPOT := Vector2(9, 4)

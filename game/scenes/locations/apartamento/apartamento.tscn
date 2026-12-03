@@ -56,6 +56,7 @@ timeline = "res://game/dialogic/timelines/dobradicas.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/dobradicas_vistas.dtl"
 flag = "viu_dobradicas"
 kind = 1
+cursor_scale = 0.8
 
 [node name="DobradicaMeio" type="Button" parent="." unique_id=1711832985]
 layout_mode = 0
@@ -78,6 +79,7 @@ timeline = "res://game/dialogic/timelines/dobradicas.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/dobradicas_vistas.dtl"
 flag = "viu_dobradicas"
 kind = 1
+cursor_scale = 0.8
 
 [node name="DobradicaInferior" type="Button" parent="." unique_id=968298182]
 layout_mode = 0
@@ -100,6 +102,7 @@ timeline = "res://game/dialogic/timelines/dobradicas.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/dobradicas_vistas.dtl"
 flag = "viu_dobradicas"
 kind = 1
+cursor_scale = 0.8
 
 [node name="Computador" type="Button" parent="." unique_id=57797125]
 layout_mode = 0
@@ -122,13 +125,14 @@ timeline = "res://game/dialogic/timelines/computador.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/computador_visto.dtl"
 flag = "viu_computador"
 kind = 1
+cursor_scale = 0.8
 
 [node name="Filtro" type="Button" parent="." unique_id=294110098]
 layout_mode = 0
 offset_left = 790.0
 offset_top = 276.0
 offset_right = 880.0
-offset_bottom = 520.0
+offset_bottom = 418.0
 focus_mode = 0
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
@@ -144,3 +148,46 @@ timeline = "res://game/dialogic/timelines/filtro.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/filtro_visto.dtl"
 flag = "viu_filtro"
 kind = 1
+cursor_scale = 0.8
+
+[node name="Mesa" type="Button" parent="." unique_id=1446237930]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 418.0
+offset_right = 880.0
+offset_bottom = 520.0
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_hotspot")
+timeline = "res://game/dialogic/timelines/cabeceira.dtl"
+kind = 1
+cursor_scale = 0.8
+
+[node name="Cama" type="Button" parent="." unique_id=1176410833]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 330.0
+offset_right = 1240.0
+offset_bottom = 528.0
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_hotspot")
+timeline = "res://game/dialogic/timelines/cama.dtl"
+kind = 1
+cursor_scale = 0.8

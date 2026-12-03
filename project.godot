@@ -33,6 +33,8 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "apartamento_entrada": "res://game/dialogic/timelines/apartamento_entrada.dtl",
+"cabeceira": "res://game/dialogic/timelines/cabeceira.dtl",
+"cama": "res://game/dialogic/timelines/cama.dtl",
 "computador": "res://game/dialogic/timelines/computador.dtl",
 "computador_visto": "res://game/dialogic/timelines/computador_visto.dtl",
 "corredor_entrada": "res://game/dialogic/timelines/corredor_entrada.dtl",
@@ -46,6 +48,7 @@ directories/dtl_directory={
 "office_door_locked": "res://game/dialogic/timelines/office_door_locked.dtl",
 "olho_magico": "res://game/dialogic/timelines/olho_magico.dtl",
 "olho_magico_visto": "res://game/dialogic/timelines/olho_magico_visto.dtl",
+"planta": "res://game/dialogic/timelines/planta.dtl",
 "porta": "res://game/dialogic/timelines/porta.dtl",
 "portaria_entrada": "res://game/dialogic/timelines/portaria_entrada.dtl",
 "porteiro_depois": "res://game/dialogic/timelines/porteiro_depois.dtl",

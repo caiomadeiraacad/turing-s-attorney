@@ -11,8 +11,13 @@ extends TextureRect
 @export var required_flag: String = ""
 ## Desativa depois da primeira conversa bem-sucedida.
 @export var one_shot: bool = false
-## Normal mostra a mão aberta. Investigação mostra a lupa.
-@export var kind: InteractionCursor.Kind = InteractionCursor.Kind.NORMAL
+## Normal mostra a mão aberta. Investigação mostra a lupa, que nasce na escala 0.8.
+@export var kind: InteractionCursor.Kind = InteractionCursor.Kind.NORMAL:
+	set(value):
+		kind = value
+		# O valor inicial 1 é o da mão. Ao escolher a lupa, ela passa para a escala padrão.
+		if kind == InteractionCursor.Kind.INVESTIGACAO and is_equal_approx(cursor_scale, 1.0):
+			cursor_scale = InteractionCursor.INVESTIGATE_SCALE
 ## Multiplica o tamanho base do cursor deste tipo. 1 mantém o tamanho base.
 @export_range(0.5, 2.0, 0.05, "or_less", "or_greater") var cursor_scale: float = 1.0
 

@@ -74,6 +74,7 @@ timeline = "res://game/dialogic/timelines/olho_magico.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/olho_magico_visto.dtl"
 flag = "viu_olho_magico"
 kind = 1
+cursor_scale = 0.8
 
 [node name="Tapete" type="Button" parent="." unique_id=1992290774]
 layout_mode = 0
@@ -96,3 +97,46 @@ timeline = "res://game/dialogic/timelines/tapete.dtl"
 timeline_if_flag = "res://game/dialogic/timelines/tapete_vazio.dtl"
 flag = "pegou_chave"
 kind = 1
+cursor_scale = 0.8
+
+[node name="Planta" type="Button" parent="."]
+layout_mode = 0
+offset_left = 980.0
+offset_top = 292.0
+offset_right = 1130.0
+offset_bottom = 548.0
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_hotspot")
+timeline = "res://game/dialogic/timelines/planta.dtl"
+kind = 1
+cursor_scale = 0.8
+
+[node name="Planta" type="Button" parent="."]
+layout_mode = 0
+offset_left = 980.0
+offset_top = 290.0
+offset_right = 1130.0
+offset_bottom = 548.0
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_hotspot")
+timeline = "res://game/dialogic/timelines/planta.dtl"
+kind = 1
+cursor_scale = 0.8
