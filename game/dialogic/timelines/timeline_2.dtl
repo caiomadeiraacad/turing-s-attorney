@@ -1,26 +1,16 @@
-# Porteiro (testemunha). Pressionar funciona e rende o depoimento.
-join Pericles left
-Pericles: Bom dia. O senhor conhece o morador do apartamento 12, o Sr. BERT?
-join Testemunha right
-Testemunha: Hmmm, já vi ele algumas vezes, mas não o conheço muito bem.
+# Porteiro. Pressionar rende a fofoca sobre o Enzo e sobre quem fez a denúncia. Não vira argumento no julgamento.
+Pericles: Boa tarde. O senhor conhece o morador do apartamento 12, o Enzo João?
+Testemunha: Conheço de vista. Rapaz educado, mas não fala muito.
 - Pressionar
-	Pericles (objecao): O senhor é o porteiro e segurança! Vê todo mundo que entra e sai deste prédio e o que as pessoas fazem. Não sabe de nada mesmo?
-	update Pericles (normal)
-	Testemunha (nervoso): Tá bom, tá bom. Não sei se devia falar isso...
-	Testemunha (normal): Mas teve um dia que eu estava conversando com a senhorinha que mora no apartamento 9, a Dona Rosinha.
-	Testemunha (normal): E ela me contou que um dia, no meio da noite, ela ouviu uns barulhos estranhos...
-	Testemunha (normal): Como se tivesse alguém mastigando algo muito crocante.
-	Testemunha (normal): Ela decidiu ir pra fora dar uma olhada, e percebeu que o som estava vindo do apartamento 12. A porta estava entreaberta, por isso o som estava mais alto que o comum...
-	Testemunha (normal): Como ela é meio fofoqueira, decidiu dar uma espiadinha.
-	Testemunha (normal): Então ela chegou perto da porta e começou a abri-la devagarzinho...
-	Testemunha (normal): Quando ela olhou para dentro, percebeu que...
-	update Testemunha [animation="Shake Y"]
-	Testemunha (nervoso): O Sr. BERT ESTAVA DEVORANDO UMA PLACA DE VÍDEO INTEIRA!!!
-	Testemunha (normal): Pelo menos é o que ela conta...
-	[signal arg="give_item:depoimento_porteiro"]
+	Pericles (objecao): O senhor é o porteiro! Vê todo mundo que entra e sai deste prédio. Não sabe de nada mesmo?
+	Testemunha (nervoso): Tá bom, tá bom. Eu sei quem fez a denúncia.
+	Testemunha (normal): Foi a Dona Rosinha, do 9. Ela reclama de tudo. Do elevador, do vizinho, da chuva, do meu bigode...
+	Testemunha (normal): Mas, cá entre nós, o rapaz é esquisito mesmo.
+	Testemunha (normal): Toda semana ele sobe com uns galões de água. Muitos galões. Ninguém bebe tanta água assim.
+	Testemunha (normal): E sai com uns quadros debaixo do braço. Um parece pintado por um holandês triste, o outro parece capa de disco de rock.
+	Testemunha (nervoso): E ele tem um ano de idade! Quem é que tem um ano de idade e paga o condomínio em dia?
 	[signal arg="set_flag:pressionou_porteiro"]
-	Pericles (pensando): Uma placa de vídeo inteira... Vou anotar isso.
-	Pericles (normal): Obrigado senhor.
-	leave --All--
+	Pericles (pensando): Galões de água e quadros de estilos diferentes. Vou ficar de olho nisso no apartamento.
+	Pericles (normal): Obrigado, senhor.
 - Ir embora
 	Pericles (sem_graca): Tudo bem. Desculpe o incômodo.

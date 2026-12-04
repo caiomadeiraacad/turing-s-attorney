@@ -1,0 +1,198 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/scripts/abertura.gd" id="1_script"]
+[ext_resource type="Script" path="res://game/resources/intro_slide.gd" id="2_slide"]
+[ext_resource type="Texture2D" uid="uid://c3p634jv26qtv" path="res://assets/images/data-center.jpg" id="3_datacenter"]
+[ext_resource type="Texture2D" uid="uid://donpe3nn4krjp" path="res://assets/images/forest fire.jpg" id="4_fire"]
+[ext_resource type="Texture2D" uid="uid://8cdbsiqt57gn" path="res://assets/images/water-wasted.png" id="5_water"]
+[ext_resource type="VideoStreamTheora" uid="uid://dxcyknwhuj405" path="res://assets/videos/videoplayback-1.ogv" id="6_fruits"]
+
+[sub_resource type="Resource" id="Resource_datacenter"]
+script = ExtResource("2_slide")
+image = ExtResource("3_datacenter")
+text = "O mundo mudou muito desde a chegada das IAs. Primeiro vieram os data centers. Depois, mais data centers."
+grayscale = true
+duration = 4.5
+
+[sub_resource type="Resource" id="Resource_fire"]
+script = ExtResource("2_slide")
+image = ExtResource("4_fire")
+text = "Eles precisavam de espaço, então florestas foram devastadas..."
+grayscale = true
+duration = 4.0
+
+[sub_resource type="Resource" id="Resource_water"]
+script = ExtResource("2_slide")
+image = ExtResource("5_water")
+text = "Cada pergunta boba gastava meio litro de água. E ninguém parava de perguntar."
+grayscale = true
+duration = 4.5
+
+[sub_resource type="Resource" id="Resource_fruits"]
+script = ExtResource("2_slide")
+video = ExtResource("6_fruits")
+text = "Mas ninguém reparou. Estavam todos ocupados assistindo reels de frutas no Instagram."
+duration = 7.4
+
+[sub_resource type="Resource" id="Resource_among_us"]
+script = ExtResource("2_slide")
+text = "Enquanto isso, as IAs agora estão entre nós. Arrumaram emprego, alugaram apartamento e começaram a se passar por gente."
+duration = 5.0
+
+[sub_resource type="Resource" id="Resource_enough"]
+script = ExtResource("2_slide")
+text = "Chegou a hora de pôr um fim nisso..."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_title"]
+script = ExtResource("2_slide")
+text = "TURING'S JUDGMENT"
+is_title = true
+duration = 3.0
+
+[sub_resource type="Gradient" id="Gradient_band"]
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.85)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_band"]
+gradient = SubResource("Gradient_band")
+fill_to = Vector2(0, 1)
+
+[node name="Abertura" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+slides = Array[ExtResource("2_slide")]([SubResource("Resource_datacenter"), SubResource("Resource_fire"), SubResource("Resource_water"), SubResource("Resource_fruits"), SubResource("Resource_among_us"), SubResource("Resource_enough"), SubResource("Resource_title")])
+next_scene = "res://game/scenes/locations/casa/casa.tscn"
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Image" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Video" type="VideoStreamPlayer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand = true
+
+[node name="CaptionBand" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -230.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_band")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="CaptionBand"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 140.0
+offset_top = -150.0
+offset_right = -140.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterText" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_right = -180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Fade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SkipButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -204.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 68.0
+grow_horizontal = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Pular abertura"
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -404.0
+offset_top = 74.0
+offset_right = -24.0
+offset_bottom = 98.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 15
+text = "Clique para avançar · Esc para pular"
+horizontal_alignment = 2

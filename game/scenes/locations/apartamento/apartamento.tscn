@@ -4,8 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://bps5kpnalvsqj" path="res://game/scenes/locations/apartamento/apartamento.svg" id="2_bg"]
 [ext_resource type="Script" uid="uid://sqisom7qbg0p" path="res://game/scripts/hotspot.gd" id="3_hotspot"]
 [ext_resource type="Script" uid="uid://xovcehd60trc" path="res://game/scripts/scene_exit.gd" id="5_exit"]
+[ext_resource type="Texture2D" uid="uid://blrud4dkxbcww" path="res://game/scenes/locations/apartamento/parede_aberta.svg" id="6_wall"]
 
-[node name="Apartamento" type="Control" unique_id=1855418528]
+[node name="Apartamento" type="Control" unique_id=1321329778]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,7 +17,7 @@ script = ExtResource("1_location")
 enter_timeline = "res://game/dialogic/timelines/apartamento_entrada.dtl"
 enter_timeline_once = true
 
-[node name="Background" type="TextureRect" parent="." unique_id=595700072]
+[node name="Background" type="TextureRect" parent="." unique_id=1332444662]
 layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
@@ -24,23 +25,23 @@ mouse_filter = 2
 texture = ExtResource("2_bg")
 expand_mode = 1
 
-[node name="PortaPorDentro" type="Button" parent="." unique_id=439871710]
+[node name="PortaPorDentro" type="Button" parent="." unique_id=1458964023]
 layout_mode = 0
-offset_left = 58.0
-offset_top = 120.0
-offset_right = 320.0
-offset_bottom = 516.0
+offset_left = 40.0
+offset_top = 148.0
+offset_right = 230.0
+offset_bottom = 528.0
 focus_mode = 0
 flat = true
 script = ExtResource("5_exit")
 target_scene = "res://game/scenes/locations/corredor/corredor.tscn"
 
-[node name="DobradicaSuperior" type="Button" parent="." unique_id=539236895]
+[node name="Geladeira" type="Button" parent="." unique_id=1510279464]
 layout_mode = 0
-offset_left = 66.0
-offset_top = 172.0
-offset_right = 90.0
-offset_bottom = 218.0
+offset_left = 258.0
+offset_top = 168.0
+offset_right = 392.0
+offset_bottom = 532.0
 focus_mode = 0
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
@@ -52,18 +53,16 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_hotspot")
-timeline = "res://game/dialogic/timelines/dobradicas.dtl"
-timeline_if_flag = "res://game/dialogic/timelines/dobradicas_vistas.dtl"
-flag = "viu_dobradicas"
+timeline = "res://game/dialogic/timelines/geladeira.dtl"
 kind = 1
 cursor_scale = 0.8
 
-[node name="DobradicaMeio" type="Button" parent="." unique_id=1711832985]
+[node name="Quadros" type="Button" parent="." unique_id=1655670303]
 layout_mode = 0
-offset_left = 66.0
-offset_top = 306.0
-offset_right = 90.0
-offset_bottom = 352.0
+offset_left = 418.0
+offset_top = 156.0
+offset_right = 532.0
+offset_bottom = 326.0
 focus_mode = 0
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
@@ -75,18 +74,16 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_hotspot")
-timeline = "res://game/dialogic/timelines/dobradicas.dtl"
-timeline_if_flag = "res://game/dialogic/timelines/dobradicas_vistas.dtl"
-flag = "viu_dobradicas"
+timeline = "res://game/dialogic/timelines/quadros.dtl"
 kind = 1
 cursor_scale = 0.8
 
-[node name="DobradicaInferior" type="Button" parent="." unique_id=968298182]
+[node name="Gaveta1" type="Button" parent="." unique_id=1732461742]
 layout_mode = 0
-offset_left = 66.0
-offset_top = 440.0
-offset_right = 90.0
-offset_bottom = 486.0
+offset_left = 418.0
+offset_top = 378.0
+offset_right = 534.0
+offset_bottom = 425.0
 focus_mode = 0
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
@@ -98,18 +95,18 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_hotspot")
-timeline = "res://game/dialogic/timelines/dobradicas.dtl"
-timeline_if_flag = "res://game/dialogic/timelines/dobradicas_vistas.dtl"
-flag = "viu_dobradicas"
+timeline = "res://game/dialogic/timelines/gaveta_1.dtl"
+timeline_if_flag = "res://game/dialogic/timelines/gaveta_1_vista.dtl"
+flag = "viu_gaveta_1"
 kind = 1
 cursor_scale = 0.8
 
-[node name="Computador" type="Button" parent="." unique_id=57797125]
+[node name="Gaveta2" type="Button" parent="." unique_id=1408627050]
 layout_mode = 0
-offset_left = 480.0
-offset_top = 236.0
-offset_right = 760.0
-offset_bottom = 380.0
+offset_left = 418.0
+offset_top = 428.0
+offset_right = 534.0
+offset_bottom = 475.0
 focus_mode = 0
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
@@ -121,18 +118,18 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_hotspot")
-timeline = "res://game/dialogic/timelines/computador.dtl"
-timeline_if_flag = "res://game/dialogic/timelines/computador_visto.dtl"
-flag = "viu_computador"
+timeline = "res://game/dialogic/timelines/gaveta_2.dtl"
+timeline_if_flag = "res://game/dialogic/timelines/gaveta_2_vista.dtl"
+flag = "viu_gaveta_2"
 kind = 1
 cursor_scale = 0.8
 
-[node name="Filtro" type="Button" parent="." unique_id=294110098]
+[node name="Gaveta3" type="Button" parent="." unique_id=1237600329]
 layout_mode = 0
-offset_left = 790.0
-offset_top = 276.0
-offset_right = 880.0
-offset_bottom = 418.0
+offset_left = 418.0
+offset_top = 478.0
+offset_right = 534.0
+offset_bottom = 525.0
 focus_mode = 0
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
@@ -144,18 +141,18 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_hotspot")
-timeline = "res://game/dialogic/timelines/filtro.dtl"
-timeline_if_flag = "res://game/dialogic/timelines/filtro_visto.dtl"
-flag = "viu_filtro"
+timeline = "res://game/dialogic/timelines/gaveta_3.dtl"
+timeline_if_flag = "res://game/dialogic/timelines/gaveta_3_vista.dtl"
+flag = "viu_gaveta_3"
 kind = 1
 cursor_scale = 0.8
 
-[node name="Mesa" type="Button" parent="." unique_id=1446237930]
+[node name="Janela" type="Button" parent="." unique_id=1632453976]
 layout_mode = 0
-offset_left = 790.0
-offset_top = 418.0
-offset_right = 880.0
-offset_bottom = 520.0
+offset_left = 590.0
+offset_top = 84.0
+offset_right = 850.0
+offset_bottom = 314.0
 focus_mode = 0
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
@@ -167,16 +164,62 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_hotspot")
-timeline = "res://game/dialogic/timelines/cabeceira.dtl"
+timeline = "res://game/dialogic/timelines/janela.dtl"
+timeline_if_flag = "res://game/dialogic/timelines/janela_vista.dtl"
+flag = "viu_janela"
 kind = 1
 cursor_scale = 0.8
 
-[node name="Cama" type="Button" parent="." unique_id=1176410833]
+[node name="MesaJantar" type="Button" parent="." unique_id=972642434]
 layout_mode = 0
-offset_left = 900.0
-offset_top = 330.0
-offset_right = 1240.0
-offset_bottom = 528.0
+offset_left = 574.0
+offset_top = 368.0
+offset_right = 866.0
+offset_bottom = 530.0
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_hotspot")
+timeline = "res://game/dialogic/timelines/mesa_jantar.dtl"
+kind = 1
+cursor_scale = 0.8
+
+[node name="ArCondicionado" type="Button" parent="." unique_id=1422204748]
+layout_mode = 0
+offset_left = 884.0
+offset_top = 66.0
+offset_right = 1112.0
+offset_bottom = 196.0
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_hotspot")
+timeline = "res://game/dialogic/timelines/ar_condicionado.dtl"
+timeline_if_flag = "res://game/dialogic/timelines/ar_condicionado_visto.dtl"
+flag = "viu_ar"
+kind = 1
+cursor_scale = 0.8
+
+[node name="Cama" type="Button" parent="." unique_id=1600495304]
+layout_mode = 0
+offset_left = 876.0
+offset_top = 356.0
+offset_right = 1102.0
+offset_bottom = 530.0
 focus_mode = 0
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
@@ -189,5 +232,30 @@ icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_hotspot")
 timeline = "res://game/dialogic/timelines/cama.dtl"
+kind = 1
+cursor_scale = 0.8
+
+[node name="ParedeAberta" type="Button" parent="." unique_id=473703392]
+layout_mode = 0
+offset_left = 1120.0
+offset_top = 120.0
+offset_right = 1260.0
+offset_bottom = 528.0
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_hotspot")
+texture = ExtResource("6_wall")
+timeline = "res://game/dialogic/timelines/parede_falsa.dtl"
+timeline_if_flag = "res://game/dialogic/timelines/parede_falsa_vista.dtl"
+flag = "viu_parede"
+required_flag = "abriu_parede"
 kind = 1
 cursor_scale = 0.8

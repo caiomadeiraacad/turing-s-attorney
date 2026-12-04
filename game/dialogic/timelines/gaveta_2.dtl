@@ -1,0 +1,10 @@
+# Segunda gaveta: capas de livros sem os livros e cartas que parecem pedidos.
+Pericles: Segunda gaveta. Capas de livros... Só as capas.
+Pericles (objecao): As páginas foram arrancadas! Sobrou só a imagem da capa.
+[signal arg="give_item:capas_livros"]
+Pericles (normal): E umas cartas, cada uma de uma pessoa diferente. Vamos ler...
+Pericles: "Faça para mim um retrato do meu gato como rei medieval."
+Pericles: "Faça para mim um quadro da minha sogra no estilo Van Gogh, mas bonita."
+Pericles (pensando): "Faça para mim", "faça para mim"... Todas começam igual.
+[signal arg="give_item:cartas"]
+[signal arg="set_flag:viu_gaveta_2"]

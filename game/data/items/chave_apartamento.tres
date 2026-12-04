@@ -7,5 +7,5 @@
 script = ExtResource("2_item")
 id = "chave_apartamento"
 display_name = "Chave debaixo do tapete"
-description = "Chave do apartamento 12. Estava debaixo do tapete da entrada, bem óbvio."
+description = "Chave do apartamento 12. Estava debaixo do tapete de boas-vindas, que estava deitado na vertical em frente à porta."
 icon = ExtResource("1_icon")

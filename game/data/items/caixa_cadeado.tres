@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://game/ui/items/caixa_cadeado.svg" id="1_icon"]
+[ext_resource type="Script" uid="uid://draj807mgbd6w" path="res://game/resources/item_data.gd" id="2_item"]
+
+[resource]
+script = ExtResource("2_item")
+id = "caixa_cadeado"
+display_name = "Caixa com cadeado"
+description = "Uma caixa com um cadeado minúsculo, escondida debaixo da cama. Nenhuma chave normal entra nele."
+icon = ExtResource("1_icon")

@@ -49,14 +49,14 @@ horizontal_alignment = 1
 [node name="Line1" type="Label" parent="Center" unique_id=932474788]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "O Sr. BERT foi declarado uma inteligência artificial."
+text = "O Enzo João foi declarado uma Pessoa-IA."
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Line2" type="Label" parent="Center" unique_id=527682476]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "Fim de jogo. Mandou bem."
+text = "Primeiro caso da Operação PessoIA encerrado. Mandou bem, promotor."
 horizontal_alignment = 1
 autowrap_mode = 3
 

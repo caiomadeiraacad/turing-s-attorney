@@ -1,8 +1,8 @@
-# Mesa do escritório: entrega o distintivo e o dossiê do caso.
-Pericles: Meu distintivo de promotor. Vou levá-lo comigo.
+# Mesa do escritório: entrega o distintivo e a ficha do caso.
+Pericles: Meu distintivo novinho da Operação PessoIA. Ainda tem cheiro de plástico.
 [signal arg="give_item:attorneys_badge"]
-Pericles: E aqui está o caso novo. Um dossiê do Estado...
-Pericles (pensando): Um cidadão acusado de ser uma inteligência artificial. Todo dia isso...
+Pericles: E aqui está o meu primeiro caso. Uma ficha do governo...
+Pericles (pensando): Um cidadão acusado de ser uma Pessoa-IA. Começou o expediente.
 [signal arg="give_item:dossie"]
 [signal arg="set_flag:pegou_dossie"]
-Pericles (normal): Vou ler o dossiê com calma antes de sair. Deixei aberto aqui do lado da mesa.
+Pericles (normal): Vou ler a ficha com calma antes de sair. Deixei aberta aqui do lado da mesa.

@@ -1,0 +1,4 @@
+if Inventory.has("ar_condicionado"):
+	Pericles: A janela continua parafusada. Tudo para o frio do ar-condicionado não escapar.
+else:
+	Pericles: A janela continua parafusada. Ainda não entendi por quê.

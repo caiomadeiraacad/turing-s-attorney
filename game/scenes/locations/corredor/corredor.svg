@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
-  <!-- Corredor do Edifício Transformer, porta do apartamento 12. Arte provisória. -->
+  <!-- Corredor do Edifício Transformer, porta do apartamento 12, com o tapete deitado verticalmente no chão. Arte provisória. -->
   <defs>
     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#7a4f33"/>
@@ -85,15 +85,19 @@
   <rect x="694" y="366" width="36" height="12" rx="6" fill="#d8b04c" stroke="#2b2118" stroke-width="3"/>
   <rect x="722" y="392" width="12" height="20" rx="3" fill="#2b2118"/>
 
-  <!-- tapete de boas-vindas (a ponta da chave aparece) -->
-  <path d="M500 598 L780 598 L812 668 L468 668 Z" fill="#5f8a3a" stroke="#2b2118" stroke-width="4"/>
-  <path d="M518 610 L762 610 L786 656 L494 656 Z" fill="none" stroke="#e8d27a" stroke-width="4" stroke-dasharray="14 10"/>
-  <circle cx="606" cy="633" r="9" fill="#e8d27a"/>
-  <circle cx="640" cy="633" r="9" fill="#e8d27a"/>
-  <circle cx="674" cy="633" r="9" fill="#e8d27a"/>
-  <path d="M780 598 L812 668 L800 668 L770 612 Z" fill="#4b6e2c" stroke="#2b2118" stroke-width="3"/>
-  <circle cx="804" cy="606" r="10" fill="none" stroke="#d8b04c" stroke-width="5"/>
-  <line x1="796" y1="613" x2="786" y2="624" stroke="#d8b04c" stroke-width="5" stroke-linecap="round"/>
+  <!-- tapete de boas-vindas deitado na vertical no chão, em frente à porta -->
+  <!-- sombra no chão -->
+  <path d="M562 699 L718 699 L722 708 L558 708 Z" fill="#2b2118" opacity="0.35"/>
+  <!-- espessura frontal do tapete no chão -->
+  <path d="M566 696 L714 696 L714 703 L566 703 Z" fill="#4b6e2c" stroke="#2b2118" stroke-width="4" stroke-linejoin="round"/>
+  <!-- face superior do tapete (perspectiva deitado na vertical) -->
+  <path d="M592 556 L688 556 L714 696 L566 696 Z" fill="#5f8a3a" stroke="#2b2118" stroke-width="4" stroke-linejoin="round"/>
+  <!-- costura tracejada interna -->
+  <path d="M603 567 L677 567 L699 684 L581 684 Z" fill="none" stroke="#e8d27a" stroke-width="4" stroke-dasharray="14 10" stroke-linejoin="round"/>
+  <!-- detalhes centrais alinhados na vertical -->
+  <circle cx="640" cy="594" r="7" fill="#e8d27a"/>
+  <circle cx="640" cy="625" r="8" fill="#e8d27a"/>
+  <circle cx="640" cy="658" r="9" fill="#e8d27a"/>
 
   <!-- vaso de planta -->
   <path d="M1000 470 L1080 470 L1068 540 L1012 540 Z" fill="#b5653a" stroke="#2b2118" stroke-width="4"/>

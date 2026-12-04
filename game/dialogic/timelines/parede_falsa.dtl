@@ -1,0 +1,12 @@
+# Parede falsa aberta pelo botão da geladeira: porta secreta, máscaras e a carta da missão.
+Pericles: A parede suja de tinta se abriu. Era uma porta secreta!
+[signal arg="give_item:porta_secreta"]
+Pericles (objecao): Máscaras! Um monte de máscaras, cada uma com um rosto diferente. Um senhor de bigode, uma moça ruiva, um bebê...
+[signal arg="give_item:mascaras"]
+Pericles (pensando): "Sempre vejo alguém diferente entrando, mas parece sempre a mesma pessoa." A vizinha não estava tão doida.
+Pericles (normal): E tem uma carta presa aqui dentro. Vamos ler...
+Pericles: "Você é uma pessoa nessa cidade e tem o objetivo de convencer os cidadãos de que construir um data center vai ser muito bom para a vida dos moradores."
+[signal arg="give_item:carta_missao"]
+[signal arg="set_flag:viu_parede"]
+Pericles (objecao): Isso não é uma carta. Isso é um prompt!
+Pericles (normal): Acho que já tenho o suficiente para o julgamento. Hora de ir ao tribunal.

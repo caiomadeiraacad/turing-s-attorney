@@ -1,0 +1,9 @@
+# Ar-condicionado no 0 °C, ligado 24 horas. A vizinha tinha razão sobre o barulho.
+Pericles: Esse ar-condicionado está muito acabado. Amassado, pingando, remendado com fita.
+Pericles (pensando): Parece que a vizinha tinha razão. Ele nunca desliga isso? E é daqui que vem o barulho de mosquito gigante.
+Pericles (sem_graca): Esse barulho é insuportável mesmo.
+Pericles (objecao): E está no 0 °C! Meu Deus, como alguém vive assim? Por que uma PESSOA colocaria uma temperatura tão baixa?
+[signal arg="give_item:ar_condicionado"]
+[signal arg="set_flag:viu_ar"]
+if Inventory.has("janela"):
+	Pericles (pensando): E a janela parafusada... é para o frio não escapar. Tudo aqui é feito para ficar gelado.

@@ -13,26 +13,41 @@
 [sub_resource type="Resource" id="Resource_page1"]
 script = ExtResource("7_page")
 texture = ExtResource("8_paper")
-text = "PROMOTORIA DO ESTADO
-Dossiê do caso nº 0012
+text = "OPERAÇÃO PESSOIA
+Ficha do caso nº 0001
 
-Acusado: Sr. BERT
-Acusação: ser uma inteligência artificial vivendo como cidadão.
+Nome: Enzo João
+Idade: 1 ano
+Trabalho: Artista
 
 Endereço: Edifício Transformer, apartamento 12.
 
-Profissão declarada: \"preencher lacunas em textos\"."
+Suspeita: Pessoa-IA."
 
 [sub_resource type="Resource" id="Resource_page2"]
 script = ExtResource("7_page")
 texture = ExtResource("8_paper")
-text = "Denúncia anônima dos vizinhos:
+text = "Descrição do caso:
 
-- nunca foi visto bebendo água;
-- fala como se estivesse sempre dando uma palestra;
-- a conta de luz do prédio dobrou desde que ele chegou.
+Uma moradora do prédio fez uma denúncia contra Enzo, dizendo ter visto alguns comportamentos suspeitos que poderiam encaixá-lo no perfil de Pessoa-IA.
 
-Missão da Promotoria: investigar a residência do acusado e reunir provas para o julgamento."
+A denúncia segue, como chegou:"
+
+[sub_resource type="Resource" id="Resource_page3"]
+script = ExtResource("7_page")
+texture = ExtResource("8_paper")
+text = "\"Além de ser muito chato, acho muito esquisito ele sempre entrar e sair do apartamento com 2 ou 3 quadros, cada um com um estilo artístico muito diferente do outro.
+
+Sempre vejo alguém diferente entrando no apartamento dele, mas parece ser sempre a mesma pessoa. Não sei explicar."
+
+[sub_resource type="Resource" id="Resource_page4"]
+script = ExtResource("7_page")
+texture = ExtResource("8_paper")
+text = "Às vezes escuto ele trabalhando de noite. Não sei por quê, mas o som que ele faz é muito alto, parece um mosquito gigante.
+
+Nunca vi ele parar o que faz, parece que não descansa. O ar-condicionado dele também fica ligado 24 horas por dia.\"
+
+Missão: investigar o apartamento do suspeito e reunir provas para o julgamento."
 
 [sub_resource type="Resource" id="Resource_keylock"]
 script = ExtResource("9_lock")
@@ -92,9 +107,10 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("6_note")
-pages = Array[ExtResource("7_page")]([SubResource("Resource_page1"), SubResource("Resource_page2")])
+pages = Array[ExtResource("7_page")]([SubResource("Resource_page1"), SubResource("Resource_page2"), SubResource("Resource_page3"), SubResource("Resource_page4")])
 required_flag = "pegou_dossie"
 read_flag = "leu_dossie"
+read_timeline = "res://game/dialogic/timelines/ficha_lida.dtl"
 
 [node name="ToLobby" type="Button" parent="." unique_id=1003495903]
 layout_mode = 1

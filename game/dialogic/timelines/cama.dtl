@@ -1,2 +1,23 @@
-# Nada de útil. A cama não esconde nada.
-Pericles (sem_graca): Uma cama comum. Nada debaixo do travesseiro nem do colchão.
+# Cama arrumada demais, com as almofadas nos pés (anomalia).
+# Debaixo dela, a caixa com cadeado. O pincel-chave abre: bilhete "risco de minha vida" e uma RTX 9040.
+if not GameState.has_flag("viu_cama"):
+	Pericles: Uma cama perfeitamente arrumada. Lençol esticado, nenhuma dobra...
+	Pericles (pensando): Mas as almofadas estão do lado contrário, nos pés da cama. Anomalia.
+	[signal arg="give_item:almofadas"]
+	[signal arg="set_flag:viu_cama"]
+	Pericles (normal): Vamos ver debaixo da cama... Tem um objeto estranho aqui.
+	Pericles: Parece uma caixa com um pequeno cadeado.
+	[signal arg="give_item:caixa_cadeado"]
+if GameState.has_flag("abriu_caixa"):
+	Pericles: A caixa debaixo da cama está vazia. A placa de vídeo está comigo.
+elif Inventory.has("pincel_chave"):
+	Pericles (normal): Vou tentar o pincel-chave nesse cadeado.
+	Pericles (objecao): Abriu!
+	Pericles: Tem um bilhete aqui dentro: "risco de minha vida".
+	Pericles (pensando): Risco de vida? E atrás do bilhete...
+	Pericles (objecao): Uma placa de vídeo! Uma RTX 9040!
+	[signal arg="remove_item:caixa_cadeado"]
+	[signal arg="give_item:rtx_9040"]
+	[signal arg="set_flag:abriu_caixa"]
+else:
+	Pericles (pensando): O cadeado é minúsculo. Nenhuma chave normal entra aí.

@@ -1,0 +1,6 @@
+# Toca quando o jogador fecha a ficha do caso pela primeira vez. Anota a denúncia como argumento.
+Pericles (pensando): Quadros de estilos diferentes, visitas que parecem sempre a mesma pessoa, barulho de mosquito gigante, ar-condicionado 24 horas...
+Pericles (pensando): Ou é uma Pessoa-IA, ou é um artista com prazo de entrega.
+Pericles (normal): Vou anotar a denúncia da vizinha. Pode servir no julgamento.
+[signal arg="give_item:denuncia"]
+Pericles: Primeiro, a portaria do Edifício Transformer. Porteiro sempre sabe de alguma coisa.

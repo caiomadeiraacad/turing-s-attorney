@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bhifmvx1yg5qi" path="res://game/scenes/locations/corredor/corredor.svg" id="2_bg"]
 [ext_resource type="Script" uid="uid://sqisom7qbg0p" path="res://game/scripts/hotspot.gd" id="3_hotspot"]
 [ext_resource type="Script" uid="uid://nvjkgra5sq1n" path="res://game/scripts/exit_arrow.gd" id="5_arrow"]
+[ext_resource type="Script" path="res://game/scripts/flag_prop.gd" id="6_prop"]
+[ext_resource type="Texture2D" path="res://game/scenes/locations/corredor/chave_tapete.svg" id="7_key"]
 
 [node name="Corredor" type="Control" unique_id=1124090393]
 layout_mode = 3
@@ -23,6 +25,18 @@ offset_bottom = 720.0
 mouse_filter = 2
 texture = ExtResource("2_bg")
 expand_mode = 1
+
+[node name="ChaveTapete" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 702.0
+offset_top = 636.0
+offset_right = 748.0
+offset_bottom = 672.0
+mouse_filter = 2
+texture = ExtResource("7_key")
+expand_mode = 1
+script = ExtResource("6_prop")
+hide_flag = "pegou_chave"
 
 [node name="ToPortaria" type="Button" parent="." unique_id=225922789]
 layout_mode = 0
@@ -78,10 +92,10 @@ cursor_scale = 0.8
 
 [node name="Tapete" type="Button" parent="." unique_id=1992290774]
 layout_mode = 0
-offset_left = 468.0
-offset_top = 590.0
-offset_right = 830.0
-offset_bottom = 672.0
+offset_left = 560.0
+offset_top = 552.0
+offset_right = 744.0
+offset_bottom = 708.0
 focus_mode = 0
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
@@ -103,27 +117,6 @@ cursor_scale = 0.8
 layout_mode = 0
 offset_left = 980.0
 offset_top = 292.0
-offset_right = 1130.0
-offset_bottom = 548.0
-focus_mode = 0
-theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
-flat = true
-icon_alignment = 1
-expand_icon = true
-script = ExtResource("3_hotspot")
-timeline = "res://game/dialogic/timelines/planta.dtl"
-kind = 1
-cursor_scale = 0.8
-
-[node name="Planta" type="Button" parent="."]
-layout_mode = 0
-offset_left = 980.0
-offset_top = 290.0
 offset_right = 1130.0
 offset_bottom = 548.0
 focus_mode = 0

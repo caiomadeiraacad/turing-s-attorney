@@ -1,0 +1,9 @@
+# Janela que não abre. Com o ar-condicionado já visto, o Pericles entende o motivo: é para o frio não escapar.
+Pericles: A janela está fechada e não tem como abrir. Nem trinco, nem maçaneta. Só parafusos.
+if Inventory.has("ar_condicionado"):
+	Pericles (pensando): Claro! Com o ar-condicionado ligado no 0 °C, uma janela aberta deixaria o frio escapar.
+	Pericles (pensando): Ele lacrou a janela para manter tudo gelado. Como se alguma coisa aqui precisasse ficar fria...
+else:
+	Pericles (pensando): Ok, existem janelas assim. Mas deve haver algum motivo. Todo mundo precisa de um arzinho.
+[signal arg="give_item:janela"]
+[signal arg="set_flag:viu_janela"]

@@ -50,14 +50,14 @@ horizontal_alignment = 1
 [node name="Line1" type="Label" parent="Center" unique_id=316671531]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "A acusação perdeu toda a credibilidade."
+text = "A acusação não convenceu o tribunal."
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Line2" type="Label" parent="Center" unique_id=691776092]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "O Sr. BERT foi considerado humano e saiu livre."
+text = "O Enzo João foi considerado humano e saiu livre. Hoje à noite, ele pinta quarenta quadros."
 horizontal_alignment = 1
 autowrap_mode = 3
 
