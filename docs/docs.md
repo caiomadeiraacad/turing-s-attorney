@@ -1137,7 +1137,7 @@ Quatro fases: a abertura, o caso chega, a investigação e o julgamento. O rotei
 
 | Local | Cena | O que acontece |
 | --- | --- | --- |
-| Abertura | `locations/abertura/abertura.tscn` | Só quando o jogo abre. Quadros com legenda (veja [IntroSlide](#introslide)): data center, incêndio e água desperdiçada em preto e branco, o vídeo das frutas colorido e sem som, duas cartelas pretas e o título "TURING'S JUDGMENT". Clique avança; Esc ou "Pular abertura" vão direto para a casa. O HUD fica escondido. |
+| Abertura | `locations/abertura/abertura.tscn` | Só quando o jogo abre. Quadros com legenda (veja [IntroSlide](#introslide)): data center, incêndio, água desperdiçada e o vídeo das frutas (sem som) em preto e branco, duas cartelas pretas e o título "TURING'S JUDGMENT". Clique avança; Esc ou "Pular abertura" vão direto para a casa. O HUD fica escondido. |
 | Casa do Pericles | `locations/casa/casa.tscn` | `casa_entrada.dtl` na chegada. Janela, celular e cama só têm falas de ambientação. O formulário da Operação PessoIA, na mesa, abre no leitor de notas; ao fechar, `formulario_assinado.dtl` grava `assinou_formulario` e leva ao escritório. O HUD continua escondido. |
 
 ## Fase 1: o caso chega
