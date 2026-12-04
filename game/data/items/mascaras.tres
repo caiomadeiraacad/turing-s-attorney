@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://game/ui/items/mascaras.svg" id="1_icon"]
+[ext_resource type="Script" uid="uid://draj807mgbd6w" path="res://game/resources/item_data.gd" id="2_item"]
+
+[resource]
+script = ExtResource("2_item")
+id = "mascaras"
+kind = 1
+display_name = "Máscaras"
+description = "Um conjunto de máscaras de estilos e rostos diferentes, escondido atrás da parede falsa."
+icon = ExtResource("1_icon")

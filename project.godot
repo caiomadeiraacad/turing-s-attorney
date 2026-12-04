@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Turing's Attorney"
+config/name="Turing's Judgment"
 run/main_scene="res://game/scenes/game.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -26,32 +26,46 @@ DialogueDirector="*res://game/autoload/dialogue_director.gd"
 [dialogic]
 
 directories/dch_directory={
-"Bert": "res://game/dialogic/characters/Bert/Bert.dch",
+"Enzo": "res://game/dialogic/characters/Enzo/Enzo.dch",
 "Juiz": "res://game/dialogic/characters/Juiz/Juiz.dch",
 "Pericles": "res://game/dialogic/characters/Pericles/Pericles.dch",
 "Testemunha": "res://game/dialogic/characters/Testemunha/Testemunha.dch"
 }
 directories/dtl_directory={
 "apartamento_entrada": "res://game/dialogic/timelines/apartamento_entrada.dtl",
-"cabeceira": "res://game/dialogic/timelines/cabeceira.dtl",
+"ar_condicionado": "res://game/dialogic/timelines/ar_condicionado.dtl",
+"ar_condicionado_visto": "res://game/dialogic/timelines/ar_condicionado_visto.dtl",
 "cama": "res://game/dialogic/timelines/cama.dtl",
-"computador": "res://game/dialogic/timelines/computador.dtl",
-"computador_visto": "res://game/dialogic/timelines/computador_visto.dtl",
+"casa_cama": "res://game/dialogic/timelines/casa_cama.dtl",
+"casa_celular": "res://game/dialogic/timelines/casa_celular.dtl",
+"casa_entrada": "res://game/dialogic/timelines/casa_entrada.dtl",
+"casa_janela": "res://game/dialogic/timelines/casa_janela.dtl",
 "corredor_entrada": "res://game/dialogic/timelines/corredor_entrada.dtl",
-"dobradicas": "res://game/dialogic/timelines/dobradicas.dtl",
-"dobradicas_vistas": "res://game/dialogic/timelines/dobradicas_vistas.dtl",
-"filtro": "res://game/dialogic/timelines/filtro.dtl",
-"filtro_visto": "res://game/dialogic/timelines/filtro_visto.dtl",
+"ficha_lida": "res://game/dialogic/timelines/ficha_lida.dtl",
+"formulario_assinado": "res://game/dialogic/timelines/formulario_assinado.dtl",
+"gaveta_1": "res://game/dialogic/timelines/gaveta_1.dtl",
+"gaveta_1_vista": "res://game/dialogic/timelines/gaveta_1_vista.dtl",
+"gaveta_2": "res://game/dialogic/timelines/gaveta_2.dtl",
+"gaveta_2_vista": "res://game/dialogic/timelines/gaveta_2_vista.dtl",
+"gaveta_3": "res://game/dialogic/timelines/gaveta_3.dtl",
+"gaveta_3_vista": "res://game/dialogic/timelines/gaveta_3_vista.dtl",
+"geladeira": "res://game/dialogic/timelines/geladeira.dtl",
 "intro": "res://game/dialogic/timelines/intro.dtl",
+"janela": "res://game/dialogic/timelines/janela.dtl",
+"janela_vista": "res://game/dialogic/timelines/janela_vista.dtl",
 "julgamento": "res://game/dialogic/timelines/julgamento.dtl",
+"mesa_jantar": "res://game/dialogic/timelines/mesa_jantar.dtl",
 "mesa_vazia": "res://game/dialogic/timelines/mesa_vazia.dtl",
 "office_door_locked": "res://game/dialogic/timelines/office_door_locked.dtl",
 "olho_magico": "res://game/dialogic/timelines/olho_magico.dtl",
 "olho_magico_visto": "res://game/dialogic/timelines/olho_magico_visto.dtl",
+"parede_falsa": "res://game/dialogic/timelines/parede_falsa.dtl",
+"parede_falsa_vista": "res://game/dialogic/timelines/parede_falsa_vista.dtl",
 "planta": "res://game/dialogic/timelines/planta.dtl",
 "porta": "res://game/dialogic/timelines/porta.dtl",
 "portaria_entrada": "res://game/dialogic/timelines/portaria_entrada.dtl",
 "porteiro_depois": "res://game/dialogic/timelines/porteiro_depois.dtl",
+"quadros": "res://game/dialogic/timelines/quadros.dtl",
 "tapete": "res://game/dialogic/timelines/tapete.dtl",
 "tapete_vazio": "res://game/dialogic/timelines/tapete_vazio.dtl",
 "timeline_1": "res://game/dialogic/timelines/timeline_1.dtl",

@@ -1,0 +1,7 @@
+# Terceira gaveta: o pincel-chave, que abre a caixa debaixo da cama.
+Pericles: Terceira gaveta. Um pincel... em formato de chave?
+Pericles (pensando): Cerdas numa ponta, dentes de chave na outra. Pinta e destranca. Muito prático.
+[signal arg="give_item:pincel_chave"]
+[signal arg="set_flag:viu_gaveta_3"]
+if Inventory.has("caixa_cadeado"):
+	Pericles (pensando): A caixa debaixo da cama tinha um cadeado minúsculo. Será que...

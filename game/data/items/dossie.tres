@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("2_item")
 id = "dossie"
-display_name = "Dossiê do caso"
-description = "Acusado: Sr. BERT. Acusação: ser uma inteligência artificial vivendo como cidadão. Endereço: Edifício Transformer, apartamento 12."
+display_name = "Ficha do caso"
+description = "Enzo João, 1 ano, artista. Mora no Edifício Transformer, apartamento 12. Uma vizinha denunciou o Enzo por ser uma possível Pessoa-IA."
 icon = ExtResource("1_icon")

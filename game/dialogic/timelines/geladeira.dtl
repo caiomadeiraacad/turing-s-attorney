@@ -1,0 +1,22 @@
+# Geladeira: termostato de 76 °C (anomalia), galões de água e o botão que abre a parede falsa.
+if not GameState.has_flag("viu_geladeira"):
+	Pericles: Uma geladeira. O termostato na porta marca... 76 °C?
+	Pericles (pensando): Encostei a mão e ela está gelada, normal. Termostato de forno numa geladeira? Anomalia.
+	[signal arg="give_item:termostato"]
+	[signal arg="set_flag:viu_geladeira"]
+	Pericles (normal): Vamos ver o que tem dentro...
+	Pericles (objecao): Galões de água. Só galões de água. MUITOS galões de água.
+	[signal arg="give_item:galoes_agua"]
+	if GameState.has_flag("pressionou_porteiro"):
+		Pericles (pensando): O porteiro tinha razão sobre os galões.
+	Pericles (pensando): Espera. Tem alguma coisa atrás dos galões... Um botão!
+if GameState.has_flag("abriu_parede"):
+	Pericles: Galões de água e um botão que eu já apertei. Nada mais aqui.
+else:
+	Pericles (pensando): Um botão escondido atrás dos galões. Aperto?
+	- Apertar
+		Pericles (objecao): Lá vai...
+		Pericles (objecao): Ouvi um clique do outro lado da sala! A parede suja de tinta se abriu!
+		[signal arg="set_flag:abriu_parede"]
+	- Deixar quieto
+		Pericles (sem_graca): Melhor não. Vai que é o botão de autodestruição.

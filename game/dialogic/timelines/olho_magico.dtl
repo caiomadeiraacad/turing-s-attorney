@@ -1,9 +1,6 @@
 Pericles: O olho mágico da porta. Vou dar uma espiada...
-Pericles (objecao): Ué?! Daqui de fora eu consigo ver o apartamento inteiro!
-Pericles (pensando): O olho mágico está instalado ao contrário. No meu treinamento, isso conta como uma anomalia.
+Pericles (objecao): Ué?! Daqui de fora eu consigo ver quase o apartamento inteiro!
+Pericles (pensando): Uma geladeira, uma cama, uma mesa de jantar... e uma parede toda suja de tinta.
+Pericles (pensando): O olho mágico está ao contrário. Normalmente é quem está dentro que espia quem está fora. Anomalia.
 [signal arg="give_item:olho_magico"]
 [signal arg="set_flag:viu_olho_magico"]
-if Inventory.has("dobradicas"):
-	Pericles (pensando): A porta está certa. Então por que só o olho mágico está ao contrário?
-	Pericles (normal): Acho que já tenho o suficiente para o julgamento. Hora de ir ao tribunal.
-	[signal arg="set_flag:investigacao_completa"]

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://game/ui/items/capas_livros.svg" id="1_icon"]
+[ext_resource type="Script" uid="uid://draj807mgbd6w" path="res://game/resources/item_data.gd" id="2_item"]
+
+[resource]
+script = ExtResource("2_item")
+id = "capas_livros"
+kind = 1
+display_name = "Capas de livros"
+description = "Muitas capas de livros, sem os livros. As páginas foram arrancadas e só sobrou a imagem da capa."
+icon = ExtResource("1_icon")

@@ -1,18 +1,35 @@
 extends Control
 
-const START_SCENE := "res://game/scenes/locations/office/office.tscn"
+## A abertura só toca quando o jogo abre. "Reiniciar o jogo" volta direto ao escritório (game_restart.gd).
+const ABERTURA_SCENE := "res://game/scenes/locations/abertura/abertura.tscn"
+const CASA_SCENE := "res://game/scenes/locations/casa/casa.tscn"
+const START_SCENE := ABERTURA_SCENE
 const TRIBUNAL_SCENE := "res://game/scenes/locations/tribunal/tribunal.tscn"
 const FIM_SCENE := "res://game/scenes/locations/fim_de_jogo/fim_de_jogo.tscn"
 const VEREDITO_SCENE := "res://game/scenes/locations/veredito/veredito.tscn"
 
 const _NO_COURT_SCENES: Array[String] = [
+	ABERTURA_SCENE,
+	CASA_SCENE,
 	TRIBUNAL_SCENE,
 	VEREDITO_SCENE,
 	FIM_SCENE,
 ]
 
+## Telas finais: some todo o HUD, a barra, a nota e o aviso de item.
+const _END_SCENES: Array[String] = [
+	VEREDITO_SCENE,
+	FIM_SCENE,
+]
+
+## Antes do primeiro dia de trabalho: some só o HUD (inventário e "Ir ao tribunal"). A nota continua.
+const _NO_HUD_SCENES: Array[String] = [
+	ABERTURA_SCENE,
+	CASA_SCENE,
+]
+
 @onready var _hud: CanvasLayer = $HUD
-@onready var _credibility_layer: CanvasLayer = $CredibilityLayer
+@onready var _conviction_layer: CanvasLayer = $ConvictionLayer
 @onready var _note_layer: CanvasLayer = $NoteLayer
 @onready var _toast_layer: CanvasLayer = $ToastLayer
 @onready var _record_button: Button = %RecordButton
@@ -37,6 +54,8 @@ func _ready() -> void:
 	DialogueDirector.dialogue_finished.connect(_on_dialogue_finished)
 	_note_viewer.opened.connect(_on_note_opened)
 	_note_viewer.closed.connect(_on_note_closed)
+	# O local inicial só entra no próximo frame. Até lá o HUD já segue as regras dele.
+	_apply_scene_layers(START_SCENE)
 	_refresh_court_button()
 
 
@@ -78,21 +97,23 @@ func _on_flag_changed(_flag: String, _value: bool) -> void:
 
 func _on_location_changed(scene_path: String) -> void:
 	_refresh_court_button(scene_path)
-	_apply_end_screen(scene_path)
+	_apply_scene_layers(scene_path)
 
 
-## No fim de jogo e no veredito somem inventário, losangos, nota e aviso de item.
+## No fim de jogo e no veredito somem inventário, barra, nota e aviso de item.
+## Na abertura e na casa some só o HUD.
 ## CanvasLayer.visible não altera o visible de cada filho.
-func _apply_end_screen(scene_path: String) -> void:
-	var on_end := scene_path == FIM_SCENE or scene_path == VEREDITO_SCENE
-	_hud.visible = not on_end
-	_credibility_layer.visible = not on_end
+func _apply_scene_layers(scene_path: String) -> void:
+	var on_end := scene_path in _END_SCENES
+	_hud.visible = not on_end and scene_path not in _NO_HUD_SCENES
+	_conviction_layer.visible = not on_end
 	_note_layer.visible = not on_end
 	_toast_layer.visible = not on_end
+	if not _hud.visible:
+		_inventory_panel.hide()
+		_court_confirm.visible = false
 	if not on_end:
 		return
-	_inventory_panel.hide()
-	_court_confirm.visible = false
 	_item_toast.hide()
 	if _note_viewer.visible:
 		_note_viewer.close()

@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_item")
 id = "attorneys_badge"
-display_name = "Distintivo de Promotor"
-description = "Prova de que o portador é promotor do Estado, habilitado a acusar em tribunal."
+display_name = "Distintivo da Operação PessoIA"
+description = "Prova de que o portador é promotor-investigador da Operação PessoIA, habilitado a investigar e acusar Pessoas-IA no tribunal."
 icon = ExtResource("1_7mju8")

@@ -8,6 +8,8 @@ extends Interaction
 @export var required_flag: String = ""
 ## Gravada quando o jogador fecha o leitor depois de abrir esta nota.
 @export var read_flag: String = ""
+## Timeline aberta quando o jogador fecha esta nota pela primeira vez. Com [member read_flag] vazia, abre a cada vez.
+@export_file("*.dtl") var read_timeline: String = ""
 
 
 func _enter_tree() -> void:
@@ -43,16 +45,19 @@ func open_note() -> void:
 		push_error("NoteInteraction: note viewer not found")
 		return
 	viewer.open(get_pages())
-	if read_flag.is_empty() or GameState.has_flag(read_flag):
+	if read_flag.is_empty() and read_timeline.is_empty():
+		return
+	if not read_flag.is_empty() and GameState.has_flag(read_flag):
 		return
 	if not viewer.closed.is_connected(_on_read_closed):
 		viewer.closed.connect(_on_read_closed, CONNECT_ONE_SHOT)
 
 
 func _on_read_closed() -> void:
-	if read_flag.is_empty():
-		return
-	GameState.set_flag(read_flag)
+	if not read_flag.is_empty():
+		GameState.set_flag(read_flag)
+	if not read_timeline.is_empty():
+		DialogueDirector.start(read_timeline)
 
 
 func _on_flag_changed(_flag: String, _value: bool) -> void:

@@ -1,0 +1,5 @@
+# Toca quando o jogador fecha o formulário pela primeira vez. Leva ao escritório, no primeiro dia de trabalho.
+Pericles: Pronto. Nome, cargo, assinatura. E marquei "não sou um robô" com muita convicção.
+Pericles (pensando): Amanhã é o meu primeiro dia na Operação PessoIA.
+Pericles (normal): Melhor dormir. Promotor cansado acusa até a cafeteira.
+[signal arg="change_scene:res://game/scenes/locations/office/office.tscn"]

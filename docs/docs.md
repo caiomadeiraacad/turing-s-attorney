@@ -12,11 +12,11 @@ A ordem no `project.godot` é a ordem de inicialização. Um autoload enxerga os
 
 `DialogueDirector` é o único script que chama `Dialogic.start()`.
 
-A raiz de `game.tscn` chama `SceneRouter.register_host()` com `%LocationHost`, abre `res://game/scenes/locations/office/office.tscn` e liga o botão Inventário a `InventoryPanel.toggle()`. O botão "Ir ao tribunal" fica no canto inferior direito e abre um `ConfirmationDialog`. "Ir" chama `SceneRouter.go_to()` com `locations/tribunal/tribunal.tscn`. "Ficar" e Esc cancelam. Ele só aparece depois que o jogador fecha o dossiê (`leu_dossie`). Em `dialogue_started`, esconde o painel, fecha a confirmação e desativa os dois botões. Em `dialogue_finished`, ativa de novo, salvo com a nota aberta. O botão some no tribunal, no veredito e no fim de jogo. No fim de jogo e no veredito, as camadas `HUD`, `CredibilityLayer`, `NoteLayer` e `ToastLayer` ficam invisíveis: some o inventário, os losangos, a nota e o aviso de item. O layout do Dialogic, se ainda estiver na árvore, também some. `CanvasLayer.visible` não muda o `visible` de cada filho, então ao sair da tela o que já estava escondido continua escondido.
+A raiz de `game.tscn` chama `SceneRouter.register_host()` com `%LocationHost`, abre `res://game/scenes/locations/abertura/abertura.tscn` e liga o botão Inventário a `InventoryPanel.toggle()`. A abertura só toca quando o jogo abre: "Reiniciar o jogo" (`game_restart.gd`) volta direto ao escritório. O botão "Ir ao tribunal" fica no canto inferior direito e abre um `ConfirmationDialog`. "Ir" chama `SceneRouter.go_to()` com `locations/tribunal/tribunal.tscn`. "Ficar" e Esc cancelam. Ele só aparece depois que o jogador fecha a ficha do caso (`leu_dossie`). Em `dialogue_started`, esconde o painel, fecha a confirmação e desativa os dois botões. Em `dialogue_finished`, ativa de novo, salvo com a nota aberta. O botão some na abertura, na casa, no tribunal, no veredito e no fim de jogo. Na abertura e na casa, só a camada `HUD` fica invisível (somem o Inventário e o "Ir ao tribunal"); a nota continua funcionando, porque o formulário da casa abre no leitor. No fim de jogo e no veredito, as camadas `HUD`, `ConvictionLayer`, `NoteLayer` e `ToastLayer` ficam invisíveis: some o inventário, a barra de convicção, a nota e o aviso de item. O layout do Dialogic, se ainda estiver na árvore, também some. `CanvasLayer.visible` não muda o `visible` de cada filho, então ao sair da tela o que já estava escondido continua escondido.
 
 O ponteiro do mouse é a imagem em `display/mouse_cursor/custom_image` do `project.godot`.
 
-`game.tscn` também tem a `CredibilityLayer` (camada 50) com a `CredibilityBar`, os losangos do julgamento.
+`game.tscn` também tem a `ConvictionLayer` (camada 50) com a `ConvictionBar`, a barra de convicção do julgamento.
 
 O caminho do jogo, fase por fase, está em [Fluxo do jogo](#fluxo-do-jogo), no fim deste arquivo.
 
@@ -29,6 +29,7 @@ O caminho do jogo, fase por fase, está em [Fluxo do jogo](#fluxo-do-jogo), no f
 | [SceneRouter](#scenerouter) | `Node` | Troca de local |
 | [DialogueDirector](#dialoguedirector) | `Node` | Timelines e sinais do Dialogic |
 | [ItemData](#itemdata) | `Resource` | Definição de um item |
+| [IntroSlide](#introslide) | `Resource` | Um quadro da abertura |
 | [PassageLock](#passagelock) | `Resource` | Condição para atravessar uma saída |
 | [ItemLock](#itemlock) | `PassageLock` | Passagem que exige um item |
 | [Location](#location) | `Control` | Raiz de um local |
@@ -36,9 +37,11 @@ O caminho do jogo, fase por fase, está em [Fluxo do jogo](#fluxo-do-jogo), no f
 | [Hotspot](#hotspot) | `Interaction` | Objeto clicável que abre uma timeline |
 | [SceneExit](#sceneexit) | `Interaction` | Saída para outro local |
 | [ExitArrow](#exitarrow) | `SceneExit` | Seta para outro local |
+| [NoteInteraction](#noteinteraction) | `Interaction` | Nota clicável que abre no leitor |
+| [FlagProp](#flagprop) | `TextureRect` | Elemento visual controlado por flags |
 | [InventoryPanel](#inventorypanel) | `Control` | Painel do inventário |
 | [ItemToast](#itemtoast) | `PanelContainer` | Aviso de item ou argumento |
-| [CredibilityBar](#credibilitybar) | `Control` | Losangos de credibilidade no julgamento |
+| [ConvictionBar](#convictionbar) | `Control` | Barra de convicção no julgamento |
 | [SpeakerLayer](#speakerlayer) | `DialogicLayoutLayer` | Só o retrato de quem fala, e a câmera do tribunal |
 
 ---
@@ -51,7 +54,7 @@ O caminho do jogo, fase por fase, está em [Fluxo do jogo](#fluxo-do-jogo), no f
 
 **Script:** `res://game/autoload/game_state.gd`
 
-Flags da história que não são itens do inventário, e a credibilidade do promotor no julgamento.
+Flags da história que não são itens do inventário, e a convicção do juiz no julgamento.
 
 ## Descrição
 
@@ -70,25 +73,55 @@ A linha de dentro da condição leva tab.
 
 `has_flag()` devolve `true` quando o valor guardado é `true`. Uma flag ausente e uma flag gravada como `false` devolvem `false`.
 
-`credibility` conta os losangos do promotor. O julgamento começa com `MAX_CREDIBILITY` e cada argumento errado tira um. A timeline confere quando acabou:
+`conviction` é o placar do julgamento, a barra que vai de HUMANO a IA. Começa em `0`. Um argumento bom soma (`+1` ou `+3`), um argumento fraco tira `1`. O placar não desce de `CONVICTION_MIN`, e a timeline confere quando o promotor perdeu a credibilidade:
 
 ```gdscript
-[signal arg="lose_credibility:1"]
-if GameState.credibility <= 0:
+[signal arg="add_conviction:-1"]
+if GameState.is_discredited():
 	jump sem_credibilidade
 ```
 
+Acima de `CONVICTION_MAX` o placar continua somando; só a barra para de crescer. Ao encerrar a acusação, `is_convinced()` decide: balanço positivo vence.
+
+As falas do julgamento ficam em `ARGUMENTS`. Cada fala é liberada por um ou mais itens do `Inventory` e só pode ser dita uma vez por tentativa. `ARGUMENT_GROUPS` diz em qual menu ela aparece.
+
 ## Constantes
 
-### int MAX_CREDIBILITY = 5
+### int CONVICTION_MIN = -5
 
-Losangos com que o julgamento começa.
+Ponta HUMANO da barra. Chegar aqui encerra o caso.
+
+### int CONVICTION_MAX = 5
+
+Ponta IA da barra. O placar pode passar deste valor; a barra só fica cheia.
+
+### Dictionary ARGUMENTS
+
+Fala do julgamento para a lista de ids do `Inventory` que a liberam. Basta ter um dos itens.
+
+| Fala | Itens |
+| --- | --- |
+| `tempo_trabalho` | `denuncia` |
+| `estilos` | `polaroids` |
+| `pessoas` | `denuncia` |
+| `agua` | `galoes_agua` |
+| `ar_condicionado` | `ar_condicionado` |
+| `janela` | `janela` |
+| `anomalias` | `olho_magico`, `tapete_em_pe`, `porta_sozinha`, `termostato`, `almofadas` |
+| `capas_livros` | `capas_livros` |
+| `cartas` | `cartas` |
+| `porta_secreta` | `porta_secreta` |
+| `rtx` | `rtx_9040` |
+
+### Dictionary ARGUMENT_GROUPS
+
+Menu do julgamento para as falas dele: `denuncia` (`tempo_trabalho`, `estilos`, `pessoas`), `apartamento` (`agua`, `ar_condicionado`, `janela`, `anomalias`) e `escondido` (`capas_livros`, `cartas`, `porta_secreta`, `rtx`).
 
 ## Propriedades
 
 | Tipo | Propriedade | Valor padrão |
 | --- | --- | --- |
-| int | credibility | `5` |
+| int | conviction | `0` |
 
 ## Métodos
 
@@ -97,14 +130,14 @@ Losangos com que o julgamento começa.
 | void | set_flag(flag: String, value: bool = true) |
 | bool | has_flag(flag: String) |
 | void | clear_flag(flag: String) |
-| void | set_credibility(value: int) |
-| void | lose_credibility(amount: int = 1) |
+| void | set_conviction(value: int) |
+| void | add_conviction(amount: int) |
+| bool | is_discredited() |
+| bool | is_convinced() |
 | void | clear_spoken_arguments() |
 | void | speak_argument(argument_id: String) |
 | bool | can_speak(argument_id: String) |
-| bool | has_opening_argument() |
-| bool | has_apartment_argument() |
-| bool | has_proof() |
+| bool | has_argument_in(group: String) |
 | void | reset() |
 
 ## Sinais
@@ -113,9 +146,9 @@ Losangos com que o julgamento começa.
 
 Emitido depois que `set_flag()` grava a flag. `value` é o valor novo. `clear_flag()` também emite este sinal, com `false`.
 
-### credibility_changed(value: int)
+### conviction_changed(value: int, delta: int)
 
-Emitido depois que `set_credibility()` ou `lose_credibility()` mudam `credibility`. `CredibilityBar` escuta este sinal.
+Emitido depois que `set_conviction()` ou `add_conviction()` gravam `conviction`. `delta` é o quanto `add_conviction()` mudou o placar; `set_conviction()` emite com `0`. `ConvictionBar` escuta este sinal e só pisca quando `delta` não é `0`.
 
 ---
 
@@ -135,41 +168,41 @@ Devolve `true` quando `flag` está guardada como `true`.
 
 Equivale a `set_flag(flag, false)`.
 
-### void set_credibility(value: int)
+### void set_conviction(value: int)
 
-Grava `credibility` com `value`, preso entre `0` e `MAX_CREDIBILITY`, e emite `credibility_changed`. A timeline do julgamento chama com `[signal arg="set_credibility:5"]` ao começar, então tentar de novo volta aos 5 losangos.
+Grava `conviction` com `value`, sem descer de `CONVICTION_MIN`, e emite `conviction_changed` com `delta` `0`. A timeline do julgamento chama com `[signal arg="set_conviction:0"]` ao começar, então tentar de novo volta ao meio da barra.
 
-### void lose_credibility(amount: int = 1)
+### void add_conviction(amount: int)
 
-Equivale a `set_credibility(credibility - amount)`. A timeline chama com `[signal arg="lose_credibility:1"]`.
+Soma `amount` a `conviction`, sem descer de `CONVICTION_MIN`, e emite `conviction_changed` com a diferença. A timeline chama com `[signal arg="add_conviction:3"]` ou `[signal arg="add_conviction:-1"]`.
+
+### bool is_discredited()
+
+`true` quando `conviction` chegou a `CONVICTION_MIN`: o promotor perdeu toda a credibilidade.
+
+### bool is_convinced()
+
+`true` quando `conviction` é maior que `0`: a acusação teve mais argumentos válidos que inválidos.
 
 ### void clear_spoken_arguments()
 
-Apaga as flags `falou_` de cada id em `SPOKEN_ARGUMENTS`. Não mexe nas flags da investigação nem nos itens. `julgamento.dtl` chama com `do GameState.clear_spoken_arguments()` ao abrir o tribunal, então "Tentar o julgamento de novo" devolve as falas.
+Apaga as flags `falou_` de cada fala em `ARGUMENTS`. Não mexe nas flags da investigação nem nos itens. `julgamento.dtl` chama com `do GameState.clear_spoken_arguments()` ao abrir o tribunal, então "Tentar o julgamento de novo" devolve as falas.
 
 ### void speak_argument(argument_id: String)
 
-Grava `falou_` mais o id. Um id fora de `SPOKEN_ARGUMENTS` gera um aviso e não grava nada. A timeline chama com `do GameState.speak_argument("aparencia")` no começo da escolha.
+Grava `falou_` mais o id. Um id fora de `ARGUMENTS` gera um aviso e não grava nada. A timeline chama com `do GameState.speak_argument("cartas")` no começo da escolha.
 
 ### bool can_speak(argument_id: String)
 
-`true` quando a fala ainda não foi dita nesta tentativa e o jogador a coletou. `aparencia` não precisa de item. As outras exigem o item ou a flag da investigação (`depoimento_porteiro`, `olho_magico`, `porta_sem_girar`, `viu_filtro`, `viu_computador`, `dobradicas`, `chave_apartamento`).
+`true` quando a fala está em `ARGUMENTS`, ainda não foi dita nesta tentativa, e o jogador tem um dos itens que a liberam.
 
-### bool has_opening_argument()
+### bool has_argument_in(group: String)
 
-`true` se ainda dá para falar de aparência, do porteiro ou de alguma pista do apartamento.
-
-### bool has_apartment_argument()
-
-`true` se ainda dá para falar do olho mágico, da porta, do filtro ou da conta de luz.
-
-### bool has_proof()
-
-`true` se ainda há uma prova não apresentada contra a desculpa do olho mágico.
+`true` se ainda dá para dizer alguma fala do menu `group`, uma chave de `ARGUMENT_GROUPS`. O menu principal do julgamento esconde os grupos sem fala.
 
 ### void reset()
 
-Apaga todas as flags e devolve `credibility` a `MAX_CREDIBILITY`. Emite `flag_changed` com `false` para cada flag que existia, e `credibility_changed`. O botão "Reiniciar o jogo", nas telas de fim de jogo e de veredito, chama este método.
+Apaga todas as flags e volta `conviction` a `0`. Emite `flag_changed` com `false` para cada flag que existia, e `conviction_changed`. O botão "Reiniciar o jogo", nas telas de fim de jogo e de veredito, chama este método.
 
 ---
 
@@ -333,7 +366,7 @@ Inicia timelines do Dialogic e aplica os sinais delas ao jogo.
 
 Enquanto `is_running` é `true`, `Location` desliga os botões do local, e a cena principal fecha o inventário.
 
-O identificador de uma fala é o nome do arquivo `.dch`, sem a extensão, com as mesmas maiúsculas: `Pericles`, `Testemunha`, `Juiz` e `Bert`. O Dialogic grava esses nomes em `dialogic/directories/dch_directory` do `project.godot` quando o editor abre. Um caminho como `Pericles/Pericles` não é encontrado, e a fala sai sem retrato.
+O identificador de uma fala é o nome do arquivo `.dch`, sem a extensão, com as mesmas maiúsculas: `Pericles`, `Testemunha`, `Juiz` e `Enzo`. O Dialogic grava esses nomes em `dialogic/directories/dch_directory` do `project.godot` quando o editor abre. Um caminho como `Pericles/Pericles` não é encontrado, e a fala sai sem retrato. O nome exibido vem do `display_name` do `.dch`: `Testemunha` aparece como "Porteiro" e `Enzo` como "Enzo João".
 
 ```text
 Pericles: Este é o escritório. Quieto, por enquanto.
@@ -354,8 +387,8 @@ Um evento Signal do Dialogic manda o texto `ação:valor`. O diretor separa no p
 | `remove_item:attorneys_badge` | `Inventory.remove()` |
 | `set_flag:met_witness` | `GameState.set_flag()` com `true` |
 | `change_scene:res://game/scenes/locations/lobby.tscn` | `SceneRouter.go_to()` quando a timeline acabar |
-| `lose_credibility:1` | `GameState.lose_credibility()` |
-| `set_credibility:5` | `GameState.set_credibility()` |
+| `add_conviction:3` | `GameState.add_conviction()`; aceita negativo, como `add_conviction:-1` |
+| `set_conviction:0` | `GameState.set_conviction()` |
 
 `change_scene` espera `timeline_ended`. A fala segue até o fim, e o local só troca depois. Vários `change_scene` na mesma timeline deixam o último caminho.
 
@@ -455,7 +488,66 @@ Texto do detalhe, quando o jogador seleciona o item no `InventoryPanel`.
 
 `ITEM` entra na aba Itens. `ARGUMENT` entra na aba Argumentos. `Inventory.has()` e o julgamento enxergam os dois do mesmo jeito.
 
-Distintivo, dossiê e chave do apartamento são `ITEM`. Olho mágico, dobradiças, porta que abriu sem girar e depoimento do porteiro são `ARGUMENT`. `office_key` fica como `ITEM`, mas nenhuma timeline entrega esse recurso.
+Distintivo, ficha do caso (`dossie`), chave do apartamento, pincel-chave e caixa com cadeado são `ITEM`. Tudo que vira fala no julgamento é `ARGUMENT`: a denúncia da vizinha, as cinco anomalias (olho mágico, tapete na vertical, porta que abre sozinha, geladeira a 76 °C, almofadas invertidas), galões de água, fotos de quadros famosos, capas de livros, cartas, janela, ar-condicionado, RTX 9040, porta secreta, máscaras e a carta da missão. `office_key` fica como `ITEM`, mas nenhuma timeline entrega esse recurso.
+
+---
+
+# IntroSlide
+
+**Herda:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) **<** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) **<** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+**Script:** `res://game/resources/intro_slide.gd`
+
+Um quadro da abertura.
+
+## Descrição
+
+A abertura (`res://game/scenes/locations/abertura/abertura.tscn`, script `res://game/scripts/abertura.gd`) guarda uma lista destes recursos no export `slides`, editável no inspetor como as páginas de uma nota. Os quadros entram na ordem da lista, com fade de entrada e de saída (`fade_time`) e um zoom lento (`zoom`) na imagem ou no vídeo.
+
+Com `image` ou `video`, o texto aparece como legenda, numa faixa escura embaixo. Sem nenhum dos dois, o fundo fica preto e o texto vai para o meio da tela. `grayscale` aplica `res://game/shaders/grayscale.gdshader`.
+
+O `VideoStreamPlayer` da abertura toca sempre com `volume = 0`: o vídeo das frutas tem trilha de áudio, e a abertura é muda. Um quadro com vídeo também passa para o próximo se o vídeo acabar antes de `duration`.
+
+Clique, Enter e Espaço fecham o quadro atual. Esc e o botão "Pular abertura" vão direto para `next_scene`, a casa do Pericles. A cena só é aberta pelo `game.gd` quando o jogo começa.
+
+## Propriedades
+
+| Tipo | Propriedade | Valor padrão |
+| --- | --- | --- |
+| Texture2D | image | `null` |
+| VideoStream | video | `null` |
+| String | text | `""` |
+| bool | grayscale | `false` |
+| bool | is_title | `false` |
+| float | duration | `5.0` |
+
+---
+
+## Descrições das propriedades
+
+### Texture2D image = null
+
+Imagem de fundo, esticada para cobrir a tela. O que sobra nas bordas é cortado.
+
+### VideoStream video = null
+
+Vídeo de fundo, sempre sem som. Com vídeo, `image` é ignorada.
+
+### String text = ""
+
+Legenda do quadro, ou o texto no meio de uma cartela preta.
+
+### bool grayscale = false
+
+Mostra a imagem ou o vídeo em tons de cinza.
+
+### bool is_title = false
+
+Numa cartela preta, desenha o texto em tamanho de título.
+
+### float duration = 5.0
+
+Segundos com o quadro parado na tela, sem contar os dois fades.
 
 ---
 
@@ -553,7 +645,7 @@ A cada um desses sinais, percorre os `BaseButton` descendentes. Quem tem `refres
 
 Um local novo reutiliza este script na raiz. A saída para outra cena é um `SceneExit` filho, com `target_scene` apontando para o `.tscn` do outro local. `ExitArrow` é essa saída com uma seta.
 
-Com `enter_timeline` preenchido, o local abre essa timeline assim que entra na tela. O escritório, a portaria, o corredor e o apartamento usam isso para a fala de chegada, com `enter_timeline_once`. O tribunal usa para o julgamento inteiro, sem `enter_timeline_once`, para tocar de novo depois do fim de jogo.
+Com `enter_timeline` preenchido, o local abre essa timeline assim que entra na tela. A casa, o escritório, a portaria, o corredor e o apartamento usam isso para a fala de chegada, com `enter_timeline_once`. O tribunal usa para o julgamento inteiro, sem `enter_timeline_once`, para tocar de novo depois do fim de jogo.
 
 ## Propriedades
 
@@ -833,6 +925,78 @@ Lado para o qual aponta a seta exibida no centro do botão durante o hover.
 
 ---
 
+# NoteInteraction
+
+**Herda:** [Interaction](#interaction) **<** [Button](https://docs.godotengine.org/en/stable/classes/class_button.html) **<** [BaseButton](https://docs.godotengine.org/en/stable/classes/class_basebutton.html) **<** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) **<** [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) **<** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) **<** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+**Script:** `res://game/scripts/note_interaction.gd`
+
+Nota clicável que abre as páginas no leitor de notas (`NoteViewer`, na `NoteLayer` de `game.tscn`).
+
+## Descrição
+
+O clique abre `pages` no leitor, salvo durante um diálogo ou com outra nota aberta. Cada página é um `NotePage` com textura e texto; o texto é cortado no fim do papel, então páginas longas viram duas.
+
+Na primeira vez em que o jogador fecha o leitor depois de abrir esta nota, grava `read_flag` e abre `read_timeline`. O formulário da casa usa `read_timeline` = `formulario_assinado.dtl`, que leva ao escritório. A ficha do caso usa `read_flag` = `leu_dossie` e `read_timeline` = `ficha_lida.dtl`, que anota a denúncia da vizinha.
+
+## Propriedades
+
+| Tipo | Propriedade | Valor padrão |
+| --- | --- | --- |
+| Array[NotePage] | pages | `[]` |
+| String | required_flag | `""` |
+| String | read_flag | `""` |
+| String | read_timeline | `""` |
+
+---
+
+## Descrições das propriedades
+
+### Array[NotePage] pages = []
+
+Páginas da nota, na ordem em que o leitor as mostra.
+
+### String required_flag = ""
+
+Enquanto `GameState` não tiver esta flag, a nota fica invisível e desativada.
+
+### String read_flag = ""
+
+Gravada quando o jogador fecha o leitor pela primeira vez depois de abrir esta nota. Com a flag já gravada, fechar de novo não faz nada.
+
+### String read_timeline = ""
+
+Timeline aberta com `DialogueDirector.start()` junto com `read_flag`. O export aceita arquivos `*.dtl`. Com `read_flag` vazia, abre a cada vez que o leitor fecha.
+
+---
+
+# FlagProp
+
+**Herda:** [TextureRect](https://docs.godotengine.org/en/stable/classes/class_texturerect.html) **<** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) **<** [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) **<** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) **<** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+**Script:** `res://game/scripts/flag_prop.gd`
+
+Elemento visual de um local cuja visibilidade segue flags do `GameState`. Ignora cliques (`MOUSE_FILTER_IGNORE`) para não bloquear hotspots.
+
+## Descrição
+
+No `_ready`, escuta `GameState.flag_changed` e atualiza `visible` a partir de `show_flag` e `hide_flag`. O corredor usa este script no nó `ChaveTapete` (`chave_tapete.svg`), com `hide_flag = "pegou_chave"`, para a chave sumir assim que o jogador a pega.
+
+## Propriedades
+
+| Tipo | Propriedade | Valor padrão |
+| --- | --- | --- |
+| String | show_flag | `""` |
+| String | hide_flag | `""` |
+
+## Métodos
+
+| Tipo de retorno | Método |
+| --- | --- |
+| void | refresh_state() |
+
+---
+
 # InventoryPanel
 
 **Herda:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) **<** [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) **<** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) **<** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -885,17 +1049,19 @@ Quando uma entrada chega ao inventário, mostra o `icon`. Um `ITEM` usa o texto 
 
 ---
 
-# CredibilityBar
+# ConvictionBar
 
 **Herda:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) **<** [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) **<** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) **<** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-**Script:** `res://game/scripts/credibility_bar.gd`
+**Script:** `res://game/scripts/conviction_bar.gd`
 
-Losangos de credibilidade do promotor, no canto superior esquerdo durante o julgamento, abaixo do botão Inventário.
+Barra de convicção do juiz, no canto superior esquerdo durante o julgamento, abaixo do botão Inventário.
 
 ## Descrição
 
-Desenha `GameState.MAX_CREDIBILITY` losangos com `_draw()`, sem imagem. Os primeiros `GameState.credibility` ficam cheios e o resto fica escuro. Quando perde um losango, a barra pisca em vermelho.
+Desenha com `_draw()`, sem imagem, a palavra "HUMANO", `GameState.CONVICTION_MAX` segmentos de cada lado de um traço no meio, e a palavra "IA". O meio é o placar `0`. Com `GameState.conviction` negativo, os segmentos da esquerda se acendem em vermelho a partir do meio; com o placar positivo, os da direita se acendem em azul. Acima de `CONVICTION_MAX` a direita fica cheia.
+
+Escuta `GameState.conviction_changed`. Quando `delta` é positivo, a barra pisca em verde; quando é negativo, em vermelho. `set_conviction()` não faz piscar.
 
 Fica invisível até o `GameState` ter a flag `show_flag`. A timeline do julgamento grava `em_julgamento` no começo. Ignora o mouse (`MOUSE_FILTER_IGNORE`).
 
@@ -904,8 +1070,9 @@ Fica invisível até o `GameState` ter a flag `show_flag`. A timeline do julgame
 | Tipo | Propriedade | Valor padrão |
 | --- | --- | --- |
 | String | show_flag | `"em_julgamento"` |
-| float | diamond_size | `36.0` |
-| float | spacing | `12.0` |
+| Vector2 | segment_size | `Vector2(24, 22)` |
+| float | spacing | `4.0` |
+| int | label_font_size | `16` |
 
 ---
 
@@ -937,7 +1104,7 @@ Câmera de cada personagem no julgamento. A chave é o nome do `.dch`; o valor �
 | --- | --- | --- |
 | Juiz | `tribunal/camera_juiz.svg` | `tribunal/bancada_juiz.svg` |
 | Pericles | `tribunal/camera_promotoria.svg` | `tribunal/bancada_promotoria.svg` |
-| Bert | `tribunal/camera_reu.svg` | `tribunal/bancada_reu.svg` |
+| Enzo | `tribunal/camera_reu.svg` | `tribunal/bancada_reu.svg` |
 
 Os caminhos ficam em `res://game/scenes/locations/`.
 
@@ -953,8 +1120,10 @@ Cada pose é um PNG com fundo transparente na pasta do personagem, registrado no
 | --- | --- |
 | Pericles | `normal`, `objecao`, `sem_graca`, `pensando` |
 | Juiz | `normal`, `bravo`, `satisfeito` |
-| Bert | `normal`, `abalado` |
+| Enzo | `normal`, `abalado` |
 | Testemunha | `normal`, `nervoso` |
+
+Os retratos do Enzo (`enzo_normal.png` e `enzo_abalado.png`) ainda são a arte provisória herdada do réu anterior.
 
 O retrato é escalado para a altura da tela (720) e alinhado embaixo, no centro. Os PNGs atuais têm 1280×720, com o personagem já enquadrado. Para trocar uma arte, basta substituir o PNG com o mesmo nome. Para criar uma pose nova: coloque o PNG na pasta, adicione o retrato no editor de personagens do Dialogic e use `Nome (pose): fala` na timeline.
 
@@ -962,41 +1131,71 @@ O retrato é escalado para a altura da tela (720) e alinhado embaixo, no centro.
 
 # Fluxo do jogo
 
-Três fases: o caso chega, a investigação e o julgamento. O roteiro do julgamento vem do `jure.html` (Twine).
+Quatro fases: a abertura, o caso chega, a investigação e o julgamento. O roteiro é o de "Turing's Judgment": o Pericles, promotor-investigador da Operação PessoIA, investiga o Enzo João, um artista de 1 ano de idade denunciado por ser uma Pessoa-IA.
+
+## Fase 0: abertura e casa
+
+| Local | Cena | O que acontece |
+| --- | --- | --- |
+| Abertura | `locations/abertura/abertura.tscn` | Só quando o jogo abre. Quadros com legenda (veja [IntroSlide](#introslide)): data center, incêndio e água desperdiçada em preto e branco, o vídeo das frutas colorido e sem som, duas cartelas pretas e o título "TURING'S JUDGMENT". Clique avança; Esc ou "Pular abertura" vão direto para a casa. O HUD fica escondido. |
+| Casa do Pericles | `locations/casa/casa.tscn` | `casa_entrada.dtl` na chegada. Janela, celular e cama só têm falas de ambientação. O formulário da Operação PessoIA, na mesa, abre no leitor de notas; ao fechar, `formulario_assinado.dtl` grava `assinou_formulario` e leva ao escritório. O HUD continua escondido. |
 
 ## Fase 1: o caso chega
 
 | Local | Cena | O que acontece |
 | --- | --- | --- |
-| Escritório | `locations/office/office.tscn` | `intro.dtl` toca na chegada. A mesa (`timeline_1.dtl`) entrega `attorneys_badge` e `dossie` e grava `pegou_dossie`. O dossiê aparece ao lado da mesa e abre no leitor de notas. A saída para a portaria tem `ItemLock` com `dossie`. |
+| Escritório | `locations/office/office.tscn` | `intro.dtl` toca na chegada: primeiro dia na Operação PessoIA. A mesa (`timeline_1.dtl`) entrega `attorneys_badge` e `dossie` (a ficha do caso) e grava `pegou_dossie`. A ficha aparece ao lado da mesa e abre no leitor de notas. Ao fechar, grava `leu_dossie` e `ficha_lida.dtl` anota o argumento `denuncia`. A saída para a portaria tem `ItemLock` com `dossie`. |
 
 ## Fase 2: investigação
 
 | Local | Cena | O que acontece |
 | --- | --- | --- |
-| Portaria | `locations/lobby/lobby.tscn` | `portaria_entrada.dtl` na chegada. A testemunha (`timeline_2.dtl`) pode ser pressionada: rende `depoimento_porteiro` e grava `pressionou_porteiro`. |
-| Corredor | `locations/corredor/corredor.tscn` | Olho mágico (`olho_magico.dtl`) rende `olho_magico`. Tapete (`tapete.dtl`) rende `chave_apartamento`. Porta (`porta.dtl`): sem a chave, só comenta; com a chave, rende `porta_sem_girar`, grava `abriu_porta` e entra no apartamento. |
-| Apartamento | `locations/apartamento/apartamento.tscn` | A porta inteira sai para o corredor. As dobradiças (`dobradicas.dtl`) rendem `dobradicas`. Computador (`computador.dtl`) grava `viu_computador`. Filtro (`filtro.dtl`) grava `viu_filtro`. Os dois são pistas falsas: a fala descarta a conta de luz e a água do dossiê. |
+| Portaria | `locations/lobby/lobby.tscn` | `portaria_entrada.dtl` na chegada. O porteiro (`timeline_2.dtl`) pode ser pressionado: conta que a denúncia veio da Dona Rosinha, do 9, e fala dos galões de água e dos quadros. Só grava `pressionou_porteiro`; não vira argumento. |
+| Corredor | `locations/corredor/corredor.tscn` | `corredor_entrada.dtl` traz a dica: o ambiente de uma Pessoa-IA tem anomalias. Olho mágico (`olho_magico.dtl`) rende `olho_magico`. O tapete deitado na vertical em frente à porta (`tapete.dtl`) rende `chave_apartamento` e `tapete_em_pe`. Porta (`porta.dtl`): sem a chave, parece trancada; com a chave, abre sozinha, rende `porta_sozinha`, grava `abriu_porta` e entra no apartamento. |
+| Apartamento | `locations/apartamento/apartamento.tscn` | A porta inteira sai para o corredor. Os objetos estão na tabela abaixo. |
 
-O dossiê na mesa só abre com `pegou_dossie`. Ao fechar o leitor, a nota grava `leu_dossie`. Aí o botão "Ir ao tribunal" aparece no canto inferior direito, no escritório, na portaria, no corredor e no apartamento. O clique abre a confirmação. "Ir" muda para o tribunal. "Ficar" e Esc ficam na investigação. O botão some no tribunal, no veredito e no fim de jogo, e fica desligado durante diálogo e nota. No fim de jogo e no veredito o restante do HUD também some.
+| Objeto | Timeline | Rende |
+| --- | --- | --- |
+| Geladeira | `geladeira.dtl` | `termostato` (76 °C, anomalia) e `galoes_agua`. Atrás dos galões há um botão: "Apertar" grava `abriu_parede`; "Deixar quieto" pergunta de novo no próximo clique. |
+| Quadros na parede | `quadros.dtl` | Nada. Só ambientação. |
+| Gaveta 1 | `gaveta_1.dtl` | `polaroids` |
+| Gaveta 2 | `gaveta_2.dtl` | `capas_livros` e `cartas` |
+| Gaveta 3 | `gaveta_3.dtl` | `pincel_chave` |
+| Cama | `cama.dtl` | `almofadas` (anomalia) e `caixa_cadeado`. Com o pincel-chave, a caixa abre: troca `caixa_cadeado` por `rtx_9040` e grava `abriu_caixa`. |
+| Mesa de jantar | `mesa_jantar.dtl` | Nada. Garfo de sete dentes e cadeira de cinco pernas não viram argumento. |
+| Janela | `janela.dtl` | `janela`. Se o jogador já viu o ar-condicionado, o Pericles entende que é para o frio não escapar. |
+| Ar-condicionado | `ar_condicionado.dtl` | `ar_condicionado` (0 °C, barulho de mosquito gigante). |
+| Parede falsa | `parede_falsa.dtl` | Só aparece com `abriu_parede`. Rende `porta_secreta`, `mascaras` e `carta_missao`, e o Pericles avisa que já dá para ir ao tribunal. A flag não trava a viagem. |
 
-Quando o jogador tem `olho_magico` e `dobradicas`, a timeline que deu o segundo item grava `investigacao_completa` e o Péricles avisa que já dá para acusar. A flag não trava a viagem.
+A ficha só abre com `pegou_dossie`. Depois de `leu_dossie`, o botão "Ir ao tribunal" aparece no canto inferior direito, no escritório, na portaria, no corredor e no apartamento. O clique abre a confirmação. "Ir" muda para o tribunal. "Ficar" e Esc ficam na investigação. O botão some na abertura, na casa, no tribunal, no veredito e no fim de jogo, e fica desligado durante diálogo e nota.
 
 ## Fase 3: julgamento
 
-`locations/tribunal/tribunal.tscn` abre `julgamento.dtl`. A timeline grava `em_julgamento` e `set_credibility:5`. A partir daí, cada fala troca a câmera para quem fala (veja [SpeakerLayer](#speakerlayer)).
+`locations/tribunal/tribunal.tscn` abre `julgamento.dtl`. A timeline grava `em_julgamento` e `set_conviction:0`, e a barra de convicção aparece (veja [ConvictionBar](#convictionbar)). A partir daí, cada fala troca a câmera para quem fala (veja [SpeakerLayer](#speakerlayer)).
+
+O juiz pede um argumento. O menu principal mostra os grupos que ainda têm fala (`GameState.has_argument_in()`) e "Encerrar a acusação", sempre disponível. Cada submenu tem "Voltar". Cada fala entra uma vez por tentativa e só aparece com o item que a libera (`GameState.ARGUMENTS`).
+
+| Menu | Fala | Pontos |
+| --- | --- | --- |
+| Denúncia da vizinha | Ele não para de trabalhar | -1 |
+| Denúncia da vizinha | Os quadros de estilos diferentes (com `polaroids`) | -1: o réu não está sendo julgado por roubo |
+| Denúncia da vizinha | As pessoas diferentes que entram no apartamento | +1 com `mascaras`; -1 sem elas ("muito estranho" não é prova) |
+| Apartamento | Os galões de água | -1: o Enzo estoca água por causa dos vídeos de apocalipse |
+| Apartamento | O ar-condicionado | +1 |
+| Apartamento | A janela que não abre | +1 se o jogador tem `ar_condicionado`; -1 sem ele |
+| Apartamento | As anomalias do apartamento | +3. O Pericles lista as anomalias que achou |
+| O que estava escondido | As capas de livros | +3 |
+| O que estava escondido | As cartas com pedidos | +3: parecem prompts |
+| O que estava escondido | A porta secreta | -1: humanos também escondem coisas |
+| O que estava escondido | A RTX 9040 debaixo da cama | -1: o juiz também esconderia uma placa dessas |
+
+Depois de cada fala, se `GameState.is_discredited()`, a timeline pula para `sem_credibilidade` e vai para `locations/fim_de_jogo/fim_de_jogo.tscn`.
+
+"Encerrar a acusação" pede confirmação ("Ainda não" volta aos argumentos). Com balanço menor ou igual a `0`, o caso acaba em `reu_livre`, no fim de jogo. Com balanço positivo, o Enzo faz a última defesa:
 
 | Escolha | Resultado |
 | --- | --- |
-| Aparência do suspeito | Uma vez. Perde 1 losango e volta aos argumentos |
-| Testemunha | Uma vez, e só com `depoimento_porteiro`. Perde 1 losango e volta aos argumentos. Cita a Dona Rosinha. Se o jogador viu o computador, Péricles admite que a placa está inteira |
-| Investigação | Enquanto restar pista não falada: `olho_magico`, `porta_sem_girar`, `viu_filtro` ou `viu_computador`. Sem `abriu_porta`, o Péricles não diz que entrou no apartamento |
-| Investigação, a porta abriu sem girar a chave | Uma vez, e só com `porta_sem_girar`. Perde 1 losango. Se ainda houver pista do apartamento, volta a elas; senão, volta aos argumentos. Se houver depoimento, o juiz lembra a porta entreaberta da Rosinha |
-| Investigação, filtro empoeirado | Uma vez, e só com `viu_filtro`. Perde 1 losango e segue a mesma volta da porta |
-| Investigação, conta de luz | Uma vez, e só com `viu_computador`. Perde 1 losango e segue a mesma volta da porta |
-| Investigação, olho mágico | Uma vez, e só com `olho_magico`. O réu se defende e o jogador apresenta uma prova |
-| Não tenho mais nada, Meritíssimo | Só aparece quando não resta argumento de abertura. Encerra o caso em `locations/fim_de_jogo/fim_de_jogo.tscn` e a timeline para. Não toca a fala de credibilidade |
-| Prova: dobradiças da porta | Uma vez, e só com `dobradicas`. Vence: veredito em `locations/veredito/veredito.tscn` |
-| Qualquer outra prova | Uma vez, se o jogador tiver o item. O juiz recusa e o caso acaba na mesma derrota de "não tenho mais nada", sem tirar losango e sem a fala de credibilidade |
+| Apresentar a carta da missão | Só com `carta_missao`. Cena especial: PROTESTO!, a carta lida em voz alta, o Enzo admite que seguia instruções. Veredito em `locations/veredito/veredito.tscn` |
+| Deixar o juiz decidir | O juiz pesa o balanço e declara o réu culpado. Mesmo veredito |
 
-Sem losangos, a timeline pula para `sem_credibilidade` e vai para `locations/fim_de_jogo/fim_de_jogo.tscn`. Nessa tela, e no veredito, o HUD some. O botão "Tentar o julgamento de novo" volta ao tribunal com 5 losangos e com as falas liberadas de novo; os itens continuam no inventário. O botão "Reiniciar o jogo", nessa tela e no veredito, apaga flags e itens e abre o escritório de novo.
+No fim de jogo e no veredito o HUD some. O botão "Tentar o julgamento de novo" volta ao tribunal com o placar em `0` e com as falas liberadas de novo; os itens continuam no inventário. O botão "Reiniciar o jogo", nessa tela e no veredito, apaga flags e itens e abre o escritório de novo, sem a abertura e sem a casa.

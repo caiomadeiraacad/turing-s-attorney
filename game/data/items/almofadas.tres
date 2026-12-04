@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://game/ui/items/almofadas.svg" id="1_icon"]
+[ext_resource type="Script" uid="uid://draj807mgbd6w" path="res://game/resources/item_data.gd" id="2_item"]
+
+[resource]
+script = ExtResource("2_item")
+id = "almofadas"
+kind = 1
+display_name = "Almofadas invertidas"
+description = "A cama do Enzo está perfeitamente arrumada, mas as almofadas estão do lado contrário. Anomalia."
+icon = ExtResource("1_icon")

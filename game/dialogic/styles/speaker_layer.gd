@@ -16,7 +16,7 @@ const COURT_CAMERAS := {
 		preload("res://game/scenes/locations/tribunal/camera_promotoria.svg"),
 		preload("res://game/scenes/locations/tribunal/bancada_promotoria.svg"),
 	],
-	"Bert": [
+	"Enzo": [
 		preload("res://game/scenes/locations/tribunal/camera_reu.svg"),
 		preload("res://game/scenes/locations/tribunal/bancada_reu.svg"),
 	],

@@ -1,0 +1,6 @@
+# Primeira gaveta: polaroids de quadros famosos e de cenas de filmes.
+Pericles: Primeira gaveta. Um monte de fotos tipo polaroid...
+Pericles (pensando): A Mona Lisa, A Noite Estrelada, O Grito, A Moça com Brinco de Pérola... e umas cenas de filmes.
+Pericles (pensando): Quem guarda foto de quadro famoso na gaveta? Referência, talvez. Ou cola.
+[signal arg="give_item:polaroids"]
+[signal arg="set_flag:viu_gaveta_1"]

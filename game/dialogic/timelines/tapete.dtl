@@ -1,4 +1,7 @@
-Pericles (pensando): Um tapete de boas-vindas. Será que...
-Pericles (normal): Clássico. A chave estava debaixo do tapete. Óbvio demais.
+# Tapete de boas-vindas deitado na vertical em frente à porta, com a chave debaixo. Rende a chave e uma anomalia.
+Pericles (pensando): Um tapete de boas-vindas... deitado na vertical, virado de lado em frente à porta. Quem coloca um tapete assim?
+Pericles (normal): Tem alguma coisa debaixo dele. Uma chave!
 [signal arg="give_item:chave_apartamento"]
 [signal arg="set_flag:pegou_chave"]
+Pericles (pensando): Um tapete de boas-vindas virado na vertical contra a porta. Isso conta como anomalia.
+[signal arg="give_item:tapete_em_pe"]
