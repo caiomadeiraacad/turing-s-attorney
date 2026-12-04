@@ -1,31 +1,30 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bkl8u1wwrul0g"]
 
-[ext_resource type="Script" path="res://game/scripts/abertura.gd" id="1_script"]
-[ext_resource type="Script" path="res://game/resources/intro_slide.gd" id="2_slide"]
-[ext_resource type="Texture2D" uid="uid://c3p634jv26qtv" path="res://assets/images/data-center.jpg" id="3_datacenter"]
-[ext_resource type="Texture2D" uid="uid://donpe3nn4krjp" path="res://assets/images/forest fire.jpg" id="4_fire"]
-[ext_resource type="Texture2D" uid="uid://8cdbsiqt57gn" path="res://assets/images/water-wasted.png" id="5_water"]
-[ext_resource type="VideoStreamTheora" uid="uid://dxcyknwhuj405" path="res://assets/videos/videoplayback-1.ogv" id="6_fruits"]
+[ext_resource type="Script" uid="uid://dp0l6t3hcjuac" path="res://game/scripts/abertura.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://c5vxerqwa7s0y" path="res://game/resources/intro_slide.gd" id="2_slide"]
+[ext_resource type="SpriteFrames" uid="uid://b7luf6p8cy82o" path="res://assets/images/datacenter_intro.gif" id="3_datacenter"]
+[ext_resource type="SpriteFrames" uid="uid://dwfui3esncqfo" path="res://assets/images/incendio_intro.gif" id="4_fire"]
+[ext_resource type="SpriteFrames" uid="uid://cw34x5g7tg01l" path="res://assets/images/agua_intro.gif" id="5_water"]
+[ext_resource type="VideoStream" uid="uid://dxcyknwhuj405" path="res://assets/videos/videoplayback-1.ogv" id="6_fruits"]
+[ext_resource type="Script" uid="uid://c6hvoqxay4jdx" path="res://game/scripts/animated_texture_rect.gd" id="7_anim_rect"]
+[ext_resource type="SpriteFrames" uid="uid://d1rqycg8vwprv" path="res://assets/images/logo.gif" id="8_logo"]
 
 [sub_resource type="Resource" id="Resource_datacenter"]
 script = ExtResource("2_slide")
 image = ExtResource("3_datacenter")
-text = "O mundo mudou muito desde a chegada das IAs. Primeiro vieram os data centers. Depois, mais data centers."
-grayscale = true
+text = "A coisa ficou feia desde o boom das IAs. Primeiro vieram os tudologos, depois os data centers. Depois, mais data centers (e desemprego)."
 duration = 4.5
 
 [sub_resource type="Resource" id="Resource_fire"]
 script = ExtResource("2_slide")
 image = ExtResource("4_fire")
-text = "Eles precisavam de espaço, então florestas foram devastadas..."
-grayscale = true
+text = "Eles precisavam de espaço, então espalharam seus tentaculos pra florestas foram devastadas..."
 duration = 4.0
 
 [sub_resource type="Resource" id="Resource_water"]
 script = ExtResource("2_slide")
 image = ExtResource("5_water")
 text = "Cada pergunta boba gastava meio litro de água. E ninguém parava de perguntar."
-grayscale = true
 duration = 4.5
 
 [sub_resource type="Resource" id="Resource_fruits"]
@@ -38,7 +37,6 @@ duration = 7.4
 [sub_resource type="Resource" id="Resource_among_us"]
 script = ExtResource("2_slide")
 text = "Enquanto isso, as IAs agora estão entre nós. Arrumaram emprego, alugaram apartamento e começaram a se passar por gente."
-duration = 5.0
 
 [sub_resource type="Resource" id="Resource_enough"]
 script = ExtResource("2_slide")
@@ -47,7 +45,7 @@ duration = 3.0
 
 [sub_resource type="Resource" id="Resource_title"]
 script = ExtResource("2_slide")
-text = "TURING'S JUDGMENT"
+image = ExtResource("8_logo")
 is_title = true
 duration = 3.0
 
@@ -58,7 +56,7 @@ colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.85)
 gradient = SubResource("Gradient_band")
 fill_to = Vector2(0, 1)
 
-[node name="Abertura" type="Control"]
+[node name="Abertura" type="Control" unique_id=2113673242]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -69,7 +67,7 @@ script = ExtResource("1_script")
 slides = Array[ExtResource("2_slide")]([SubResource("Resource_datacenter"), SubResource("Resource_fire"), SubResource("Resource_water"), SubResource("Resource_fruits"), SubResource("Resource_among_us"), SubResource("Resource_enough"), SubResource("Resource_title")])
 next_scene = "res://game/scenes/locations/casa/casa.tscn"
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=696181163]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -79,7 +77,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Image" type="TextureRect" parent="."]
+[node name="Image" type="TextureRect" parent="." unique_id=966510649]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -91,8 +89,9 @@ grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 6
+script = ExtResource("7_anim_rect")
 
-[node name="Video" type="VideoStreamPlayer" parent="."]
+[node name="Video" type="VideoStreamPlayer" parent="." unique_id=1743752563]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -104,7 +103,7 @@ grow_vertical = 2
 mouse_filter = 2
 expand = true
 
-[node name="CaptionBand" type="TextureRect" parent="."]
+[node name="CaptionBand" type="TextureRect" parent="." unique_id=1192804407]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -119,7 +118,7 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_band")
 expand_mode = 1
 
-[node name="Caption" type="Label" parent="CaptionBand"]
+[node name="Caption" type="Label" parent="CaptionBand" unique_id=1674231206]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 12
@@ -140,7 +139,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="CenterText" type="Label" parent="."]
+[node name="CenterText" type="Label" parent="." unique_id=1181713101]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -157,7 +156,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Fade" type="ColorRect" parent="."]
+[node name="Fade" type="ColorRect" parent="." unique_id=327079316]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -168,7 +167,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="SkipButton" type="Button" parent="."]
+[node name="SkipButton" type="Button" parent="." unique_id=1514087938]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 1
@@ -183,7 +182,7 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 18
 text = "Pular abertura"
 
-[node name="Hint" type="Label" parent="."]
+[node name="Hint" type="Label" parent="." unique_id=1269277721]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0

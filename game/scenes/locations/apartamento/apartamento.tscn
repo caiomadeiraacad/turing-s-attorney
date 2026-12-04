@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://3ap3juelug3x"]
 
 [ext_resource type="Script" uid="uid://demms3tchpq4x" path="res://game/scripts/location.gd" id="1_location"]
-[ext_resource type="Texture2D" uid="uid://bps5kpnalvsqj" path="res://game/scenes/locations/apartamento/apartamento.svg" id="2_bg"]
+[ext_resource type="Texture2D" path="res://game/scenes/locations/apartamento/apartamento.png" id="2_bg"]
 [ext_resource type="Script" uid="uid://sqisom7qbg0p" path="res://game/scripts/hotspot.gd" id="3_hotspot"]
 [ext_resource type="Script" uid="uid://xovcehd60trc" path="res://game/scripts/scene_exit.gd" id="5_exit"]
-[ext_resource type="Texture2D" uid="uid://blrud4dkxbcww" path="res://game/scenes/locations/apartamento/parede_aberta.svg" id="6_wall"]
+[ext_resource type="Texture2D" path="res://game/scenes/locations/apartamento/parede_aberta.png" id="6_wall"]
 [ext_resource type="Script" path="res://game/scripts/animated_texture_rect.gd" id="7_anim_rect"]
 
 [node name="Apartamento" type="Control" unique_id=1321329778]
@@ -23,9 +23,9 @@ layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
-texture = ExtResource("2_bg")
 expand_mode = 1
 script = ExtResource("7_anim_rect")
+texture = ExtResource("2_bg")
 
 [node name="PortaPorDentro" type="Button" parent="." unique_id=1458964023]
 layout_mode = 0

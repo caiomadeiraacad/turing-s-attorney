@@ -19,7 +19,7 @@
 &"portraits": {
 "nervoso": {
 "export_overrides": {
-"image": "\"res://game/dialogic/characters/Testemunha/porteiro_nervoso.png\""
+"image": "\"res://game/dialogic/characters/Testemunha/porteiro_nervoso.gif\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -28,7 +28,7 @@
 },
 "normal": {
 "export_overrides": {
-"image": "\"res://game/dialogic/characters/Testemunha/porteiro_normal.png\""
+"image": "\"res://game/dialogic/characters/Testemunha/porteiro_normal.gif\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

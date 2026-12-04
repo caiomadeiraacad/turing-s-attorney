@@ -515,7 +515,7 @@ Clique, Enter e Espaço fecham o quadro atual. Esc e o botão "Pular abertura" v
 
 | Tipo | Propriedade | Valor padrão |
 | --- | --- | --- |
-| Texture2D | image | `null` |
+| Resource | image | `null` |
 | VideoStream | video | `null` |
 | String | text | `""` |
 | bool | grayscale | `false` |
@@ -526,9 +526,9 @@ Clique, Enter e Espaço fecham o quadro atual. Esc e o botão "Pular abertura" v
 
 ## Descrições das propriedades
 
-### Texture2D image = null
+### Resource image = null
 
-Imagem de fundo, esticada para cobrir a tela. O que sobra nas bordas é cortado.
+Imagem de fundo: uma imagem comum (`Texture2D`) ou um `.gif` (importado como `SpriteFrames`). A imagem comum é esticada para cobrir a tela, e o que sobra nas bordas é cortado. O GIF aparece inteiro, na altura da tela, com faixas pretas dos lados e sem o zoom lento (cortaria as bordas do desenho). GIFs da abertura ficam com o fundo branco: `remover_fundo_branco` só vem ligado na pasta de personagens.
 
 ### VideoStream video = null
 
@@ -1136,15 +1136,15 @@ As trocas são cortes secos: `dialogic/animations/join_default_length`, `leave_d
 
 ### Dictionary COURT_CAMERAS
 
-Câmera de cada personagem no julgamento. A chave é o nome do `.dch`; o valor é `[fundo, bancada]`. Cada entrada aceita `Texture2D` (PNG/SVG) ou `SpriteFrames` (`.gif` importado / `.tres`).
+Câmera de cada personagem no julgamento. A chave é o nome do `.dch`; o valor é `[fundo, bancada]`, como caminhos. O arquivo é carregado com `load()` na hora em que a câmera aparece. Cada caminho pode ser `Texture2D` (PNG/SVG) ou `SpriteFrames` (`.gif` importado / `.tres`). Com `.gif`, `preload` daria erro de parse na primeira vez que o projeto abre, porque o script é lido antes de o Godot importar o `.gif`.
 
 | Personagem | Fundo | Bancada |
 | --- | --- | --- |
-| Juiz | `tribunal/camera_juiz.svg` | `tribunal/bancada_juiz.svg` |
-| Pericles | `tribunal/camera_promotoria.svg` | `tribunal/bancada_promotoria.svg` |
-| Enzo | `tribunal/camera_reu.svg` | `tribunal/bancada_reu.svg` |
+| Juiz | `tribunal/camera_juiz.png` | `tribunal/bancada_juiz.png` |
+| Pericles | `tribunal/camera_promotoria.png` | `tribunal/bancada_promotoria.png` |
+| Enzo | `tribunal/camera_reu.png` | `tribunal/bancada_reu.png` |
 
-Os caminhos ficam em `res://game/scenes/locations/`.
+Os caminhos ficam em `res://game/scenes/locations/`. As câmeras são mais claras que as bancadas de propósito (`--clarear 0.5`, veja [Estilo WigglyPaint](#estilo-wigglypaint)): fundo claro atrás, personagem no meio, bancada mais escura na frente.
 
 ### String COURT_FLAG = "em_julgamento"
 
@@ -1156,17 +1156,20 @@ Cada pose pode ser uma imagem estática (PNG/SVG/WebP/JPG) ou uma animação (`.
 
 | Personagem | Poses (a primeira é a padrão) |
 | --- | --- |
-| Pericles | `normal`, `objecao`, `sem_graca`, `pensando`, `teste` (`.gif` de exemplo) |
-| Juiz | `normal`, `bravo`, `satisfeito` |
+| Pericles | `normal`, `objecao`, `sem_graca`, `pensando` (cada uma com o seu `.gif`), `teste` (`pericles_teste.gif`) |
+| Juiz | `normal`, `bravo`, `tenso` (`.gif`; `tenso` ainda não aparece em nenhuma fala), `satisfeito` (`.png`) |
 | Enzo | `normal`, `abalado` |
-| Testemunha | `normal`, `nervoso` |
+| Testemunha | `normal`, `nervoso` (`.gif`) |
 
 Os retratos do Enzo (`enzo_normal.png` e `enzo_abalado.png`) ainda são a arte provisória herdada do réu anterior.
 
 A cena padrão de retratos do Dialogic é `res://game/dialogic/portraits/animated_portrait.tscn` (`dialogic/portraits/default_portrait` no `project.godot`). O retrato é escalado para a altura da tela (720) e alinhado embaixo, no centro. Os PNGs atuais têm 1280×720, com o personagem já enquadrado.
 
 Para criar ou trocar uma pose com `.gif`:
-1. Coloque o `.gif` na pasta do personagem — o plugin `GIF Importer` (`addons/gif_importer/`) importa o arquivo automaticamente como `SpriteFrames` (com opções de `loop_mode`, `default_frame_delay` e `speed_scale` no dock Import).
+1. Coloque o `.gif` na pasta do personagem — o plugin `GIF Importer` (`addons/gif_importer/`) importa o arquivo automaticamente como `SpriteFrames` (com opções de `remover_fundo_branco`, `loop_mode`, `default_frame_delay` e `speed_scale` no dock Import).
+   - `remover_fundo_branco` já vem ligado para todo `.gif` dentro de `res://game/dialogic/characters/` (desligado no resto, como cenários). O WigglyPaint exporta o desenho em fundo branco; com a opção ligada, o branco que encosta nas laterais esquerda e direita do GIF fica transparente, e o tribunal ou o local aparece atrás. O branco cercado pelo traço (rosto, roupa) continua branco. A borda de cima não conta, porque o cabelo costuma ser cortado por ela. Um pixel só some se for fundo em todos os quadros, então um traço tremido não faz o corpo piscar.
+   - Para o recorte funcionar, feche o contorno do personagem e deixe ele encostar na borda de baixo (busto cortado embaixo, como os retratos do Ace Attorney). Se alguma parte de dentro sumir, o contorno tem uma fresta nos três quadros: feche o traço no WigglyPaint e exporte de novo.
+   - O GIF é ampliado até a altura da tela (720) e alinhado embaixo, no centro. Recorte o desenho no WigglyPaint mais ou menos do tamanho do personagem: sobra branca em cima vira espaço vazio acima da cabeça.
 2. No editor de personagens do Dialogic, selecione o `.gif` no campo `Image` da pose (ou aponte o caminho no `.dch`).
 3. Opcionalmente, na seção `Settings` da pose, configure:
    - `animate_only_while_talking`: `false` (padrão) toca em loop contínuo; `true` anima apenas enquanto o texto da fala está sendo revelado e pausa no `idle_frame` ao terminar (estilo Ace Attorney).
@@ -1175,6 +1178,22 @@ Para criar ou trocar uma pose com `.gif`:
    - `speed_scale`: multiplicador de velocidade para aquela pose.
 
 Nota: o formato `.gif` limita cada quadro a 256 cores e transparência binária (1 bit, sem semitransparência suave nas bordas). Quando uma animação precisar de canal alpha completo, basta usar um `SpriteFrames` `.tres` com quadros PNG no mesmo campo `Image`.
+
+## Estilo WigglyPaint
+
+Os desenhos usam 5 cores: branco, `#CADC9F`, `#8BAC0F`, `#306230` e `#0F380F` (contorno). Os personagens, os quadros da abertura e o logo são GIFs de 3 quadros de 100 ms que tremem.
+
+Os cenários não tremem: são PNGs parados, na resolução da tela, com o desenho original recolorido na paleta pelo `tools/paleta_cenario.py`. Isso vale para os fundos dos locais, as câmeras e bancadas do tribunal, a parede aberta, a chave no tapete, o formulário e o dossiê na mesa. Cada cor troca pelo brilho: do mais escuro (`#0F380F`) ao mais claro (branco), misturando duas cores vizinhas da paleta entre elas, para as bordas continuarem suaves. Os originais (SVG/foto) continuam nas pastas, ao lado do `.png`. Para refazer um cenário depois de mudar o original:
+
+```
+pip install cairosvg numpy pillow
+python3 tools/paleta_cenario.py game/scenes/locations/corredor/corredor.svg game/scenes/locations/corredor/corredor.png 1280
+```
+
+- `1280`: largura final. Fundos e câmeras usam 1280; objetos de cena usam o dobro do tamanho em que aparecem na tela.
+- `--clarear 0.5`: empurra os tons para o lado claro (câmeras do tribunal).
+
+`tools/tremer.py` faz o tremor do WigglyPaint a partir de um quadro só. Foi usado nos desenhos que vieram como gravação da tela do WigglyPaint, com um único quadro do desenho.
 
 ---
 
@@ -1186,7 +1205,7 @@ Quatro fases: a abertura, o caso chega, a investigação e o julgamento. O rotei
 
 | Local | Cena | O que acontece |
 | --- | --- | --- |
-| Abertura | `locations/abertura/abertura.tscn` | Só quando o jogo abre. Quadros com legenda (veja [IntroSlide](#introslide)): data center, incêndio, água desperdiçada e o vídeo das frutas (sem som) em preto e branco, duas cartelas pretas e o título "TURING'S JUDGMENT". Clique avança; Esc ou "Pular abertura" vão direto para a casa. O HUD fica escondido. |
+| Abertura | `locations/abertura/abertura.tscn` | Só quando o jogo abre. Quadros com legenda (veja [IntroSlide](#introslide)): data center, incêndio e o copo d'água (`assets/images/datacenter_intro.gif`, `incendio_intro.gif` e `agua_intro.gif`, em cores), o vídeo das frutas (sem som) em preto e branco, duas cartelas pretas e o logo (`assets/images/logo.gif`, com `remover_fundo_branco` ligado no `.import`, sobre o fundo preto). Clique avança; Esc ou "Pular abertura" vão direto para a casa. O HUD fica escondido. |
 | Casa do Pericles | `locations/casa/casa.tscn` | `casa_entrada.dtl` na chegada. Janela, celular e cama só têm falas de ambientação. O formulário da Operação PessoIA, na mesa, abre no leitor de notas; ao fechar, `formulario_assinado.dtl` grava `assinou_formulario` e leva ao escritório. O HUD continua escondido. |
 
 ## Fase 1: o caso chega

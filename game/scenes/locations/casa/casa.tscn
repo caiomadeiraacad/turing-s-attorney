@@ -1,12 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" uid="uid://demms3tchpq4x" path="res://game/scripts/location.gd" id="1_location"]
-[ext_resource type="Texture2D" path="res://game/scenes/locations/casa/casa.svg" id="2_bg"]
+[ext_resource type="Texture2D" path="res://game/scenes/locations/casa/casa.png" id="2_bg"]
 [ext_resource type="Script" uid="uid://sqisom7qbg0p" path="res://game/scripts/hotspot.gd" id="3_hotspot"]
 [ext_resource type="Script" uid="uid://conq62uw3fxnr" path="res://game/scripts/note_interaction.gd" id="4_note"]
 [ext_resource type="Script" uid="uid://b8hxfa5fhhjx4" path="res://game/resources/note_page.gd" id="5_page"]
 [ext_resource type="Texture2D" uid="uid://dndkuh78s2oix" path="res://game/ui/notes/paper_generic.svg" id="6_paper"]
-[ext_resource type="Texture2D" path="res://game/ui/items/formulario.svg" id="7_form"]
+[ext_resource type="Texture2D" path="res://game/scenes/locations/casa/formulario.png" id="7_form"]
 [ext_resource type="Script" path="res://game/scripts/animated_texture_rect.gd" id="8_anim_rect"]
 
 [sub_resource type="Resource" id="Resource_form1"]
@@ -50,9 +50,9 @@ layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
-texture = ExtResource("2_bg")
 expand_mode = 1
 script = ExtResource("8_anim_rect")
+texture = ExtResource("2_bg")
 
 [node name="Janela" type="Button" parent="."]
 layout_mode = 0
@@ -100,11 +100,11 @@ offset_top = 336.0
 offset_right = 776.0
 offset_bottom = 432.0
 focus_mode = 0
-icon = ExtResource("7_form")
 flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("4_note")
+icon = ExtResource("7_form")
 pages = Array[ExtResource("5_page")]([SubResource("Resource_form1"), SubResource("Resource_form2")])
 read_flag = "assinou_formulario"
 read_timeline = "res://game/dialogic/timelines/formulario_assinado.dtl"

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bu8muuj2fkrln"]
 
 [ext_resource type="Script" uid="uid://demms3tchpq4x" path="res://game/scripts/location.gd" id="1_location"]
-[ext_resource type="Texture2D" uid="uid://bhifmvx1yg5qi" path="res://game/scenes/locations/corredor/corredor.svg" id="2_bg"]
+[ext_resource type="Texture2D" path="res://game/scenes/locations/corredor/corredor.png" id="2_bg"]
 [ext_resource type="Script" uid="uid://sqisom7qbg0p" path="res://game/scripts/hotspot.gd" id="3_hotspot"]
 [ext_resource type="Script" uid="uid://nvjkgra5sq1n" path="res://game/scripts/exit_arrow.gd" id="5_arrow"]
 [ext_resource type="Script" path="res://game/scripts/flag_prop.gd" id="6_prop"]
-[ext_resource type="Texture2D" path="res://game/scenes/locations/corredor/chave_tapete.svg" id="7_key"]
+[ext_resource type="Texture2D" path="res://game/scenes/locations/corredor/chave_tapete.png" id="7_key"]
 [ext_resource type="Script" path="res://game/scripts/animated_texture_rect.gd" id="8_anim_rect"]
 
 [node name="Corredor" type="Control" unique_id=1124090393]
@@ -24,9 +24,9 @@ layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
-texture = ExtResource("2_bg")
 expand_mode = 1
 script = ExtResource("8_anim_rect")
+texture = ExtResource("2_bg")
 
 [node name="ChaveTapete" type="TextureRect" parent="."]
 layout_mode = 0
@@ -35,9 +35,9 @@ offset_top = 636.0
 offset_right = 748.0
 offset_bottom = 672.0
 mouse_filter = 2
-texture = ExtResource("7_key")
 expand_mode = 1
 script = ExtResource("6_prop")
+texture = ExtResource("7_key")
 hide_flag = "pegou_chave"
 
 [node name="ToPortaria" type="Button" parent="." unique_id=225922789]

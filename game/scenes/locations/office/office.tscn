@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dmtuvq61135ot"]
 
 [ext_resource type="Script" uid="uid://demms3tchpq4x" path="res://game/scripts/location.gd" id="1_4nroa"]
-[ext_resource type="Texture2D" uid="uid://6gt1k0g4tqaq" path="res://game/scenes/locations/office/office.jpg" id="2_y8b0s"]
+[ext_resource type="Texture2D" path="res://game/scenes/locations/office/office.png" id="2_y8b0s"]
 [ext_resource type="Script" uid="uid://sqisom7qbg0p" path="res://game/scripts/hotspot.gd" id="3_0c8c6"]
 [ext_resource type="Script" uid="uid://nvjkgra5sq1n" path="res://game/scripts/exit_arrow.gd" id="5_cggst"]
 [ext_resource type="Script" uid="uid://conq62uw3fxnr" path="res://game/scripts/note_interaction.gd" id="6_note"]
 [ext_resource type="Script" uid="uid://b8hxfa5fhhjx4" path="res://game/resources/note_page.gd" id="7_page"]
 [ext_resource type="Texture2D" uid="uid://dndkuh78s2oix" path="res://game/ui/notes/paper_generic.svg" id="8_paper"]
 [ext_resource type="Script" uid="uid://cv6btrkkw3frq" path="res://game/resources/item_lock.gd" id="9_lock"]
-[ext_resource type="Texture2D" uid="uid://crknh6wpbr8b4" path="res://game/ui/items/dossie.svg" id="10_dossie"]
+[ext_resource type="Texture2D" path="res://game/scenes/locations/office/dossie_mesa.png" id="10_dossie"]
 [ext_resource type="Script" path="res://game/scripts/animated_texture_rect.gd" id="11_anim_rect"]
 
 [sub_resource type="Resource" id="Resource_page1"]
@@ -69,8 +69,8 @@ enter_timeline_once = true
 layout_mode = 0
 offset_right = 1284.0
 offset_bottom = 722.0
-texture = ExtResource("2_y8b0s")
 script = ExtResource("11_anim_rect")
+texture = ExtResource("2_y8b0s")
 
 [node name="Desk" type="Button" parent="." unique_id=1717875079]
 layout_mode = 1
@@ -84,6 +84,7 @@ theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_0c8c6")
@@ -104,11 +105,11 @@ theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
-icon = ExtResource("10_dossie")
 flat = true
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("6_note")
+icon = ExtResource("10_dossie")
 pages = Array[ExtResource("7_page")]([SubResource("Resource_page1"), SubResource("Resource_page2"), SubResource("Resource_page3"), SubResource("Resource_page4")])
 required_flag = "pegou_dossie"
 read_flag = "leu_dossie"

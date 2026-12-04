@@ -1,14 +1,14 @@
 # Porteiro. Pressionar rende a fofoca sobre o Enzo e sobre quem fez a denúncia. Não vira argumento no julgamento.
-Pericles: Boa tarde. O senhor conhece o morador do apartamento 12, o Enzo João?
-Testemunha: Conheço de vista. Rapaz educado, mas não fala muito.
+Pericles: Boa tarde, chefe. O senhor conhece o morador do apartamento 12, o Enzo João?
+Testemunha: Bom dia, filhote. Conheço de vista. Rapaz educado, mas não fala muito. Parece aqueles nerds.
 - Pressionar
-	Pericles (objecao): O senhor é o porteiro! Vê todo mundo que entra e sai deste prédio. Não sabe de nada mesmo?
-	Testemunha (nervoso): Tá bom, tá bom. Eu sei quem fez a denúncia.
-	Testemunha (normal): Foi a Dona Rosinha, do 9. Ela reclama de tudo. Do elevador, do vizinho, da chuva, do meu bigode...
+	Pericles (objecao): O SENHOR EH O PORTEIRO. VE TODO MUNDO QUE SAI E ENTRA NESTE MUQUIFO. VAI METER ESSA PARA MIM?
+	Testemunha (nervoso): Que isso, filhote. Tá bom, tá bom. Eu sei quem fez a denúncia.
+	Testemunha (normal): Foi o Wanderson, do 9. Ele reclama de tudo. Do elevador, do vizinho, do Internacionar, do meu bigode...
 	Testemunha (normal): Mas, cá entre nós, o rapaz é esquisito mesmo.
 	Testemunha (normal): Toda semana ele sobe com uns galões de água. Muitos galões. Ninguém bebe tanta água assim.
-	Testemunha (normal): E sai com uns quadros debaixo do braço. Um parece pintado por um holandês triste, o outro parece capa de disco de rock.
-	Testemunha (nervoso): E ele tem um ano de idade! Quem é que tem um ano de idade e paga o condomínio em dia?
+	Testemunha (normal): E sai com uns quadros debaixo do braço. Um parece pintado por um holandês triste, o outro parece capa de disco de rock, sabe? Coisa do demo.
+	Testemunha (nervoso): E po. Outro dia ele meteu que tinha 1 ano de idade. Eu tenho cara de palhaço?
 	[signal arg="set_flag:pressionou_porteiro"]
 	Pericles (pensando): Galões de água e quadros de estilos diferentes. Vou ficar de olho nisso no apartamento.
 	Pericles (normal): Obrigado, senhor.

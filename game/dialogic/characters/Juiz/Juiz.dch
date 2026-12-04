@@ -19,7 +19,7 @@
 &"portraits": {
 "normal": {
 "export_overrides": {
-"image": "\"res://game/dialogic/characters/Juiz/juiz_normal.png\""
+"image": "\"res://game/dialogic/characters/Juiz/juiz_normal.gif\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -28,7 +28,7 @@
 },
 "bravo": {
 "export_overrides": {
-"image": "\"res://game/dialogic/characters/Juiz/juiz_bravo.png\""
+"image": "\"res://game/dialogic/characters/Juiz/juiz_bravo.gif\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -38,6 +38,15 @@
 "satisfeito": {
 "export_overrides": {
 "image": "\"res://game/dialogic/characters/Juiz/juiz_satisfeito.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"tenso": {
+"export_overrides": {
+"image": "\"res://game/dialogic/characters/Juiz/juiz_tenso.gif\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

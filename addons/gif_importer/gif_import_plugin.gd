@@ -48,15 +48,25 @@ func _get_import_order() -> int:
 
 
 func _get_format_version() -> int:
-	return 1
+	return 2
 
 
 func _can_import_threaded() -> bool:
 	return false
 
 
-func _get_import_options(_path: String, _preset_index: int) -> Array[Dictionary]:
+## GIFs dentro desta pasta são retratos de personagem: o fundo branco sai por padrão.
+const CHARACTERS_FOLDER := "res://game/dialogic/characters/"
+
+
+func _get_import_options(path: String, _preset_index: int) -> Array[Dictionary]:
 	return [
+		{
+			# O WigglyPaint exporta o desenho com fundo branco. Ligado, o branco de fora
+			# do personagem vira transparente e o fundo do jogo aparece atrás dele.
+			"name": "remover_fundo_branco",
+			"default_value": path.begins_with(CHARACTERS_FOLDER),
+		},
 		{
 			"name": "loop_mode",
 			"default_value": ImportLoopMode.AUTO,
@@ -101,6 +111,9 @@ func _import(
 		push_error("GifImportPlugin: erro ao decodificar '%s': %s" % [source_file, decoded["error_message"]])
 		return decoded["error"]
 
+	if bool(options.get("remover_fundo_branco", false)):
+		_remove_white_background(decoded["frames"], int(decoded["width"]), int(decoded["height"]))
+
 	var sprite_frames := SpriteFrames.new()
 	var anim := &"default"
 	if not sprite_frames.has_animation(anim):
@@ -134,3 +147,64 @@ func _resolve_loop_mode(option_value: int, gif_loops: bool) -> SpriteFrames.Loop
 			return SpriteFrames.LOOP_PINGPONG
 		_:
 			return SpriteFrames.LOOP_LINEAR if gif_loops else SpriteFrames.LOOP_NONE
+
+
+## Deixa transparente o fundo branco que encosta nas laterais (esquerda e direita) do GIF.
+## O branco dentro do personagem (rosto, camisa) fica, porque o traço o cerca.
+## A parte de cima não entra: o cabelo costuma ser cortado pela borda de cima.
+## Um pixel só some se for fundo em todos os quadros. Assim, se o traço tremido
+## abre uma fresta num quadro, o corpo não pisca transparente.
+func _remove_white_background(frames: Array, width: int, height: int) -> void:
+	var is_background := PackedByteArray()
+	is_background.resize(width * height)
+	is_background.fill(1)
+	for frame_data in frames:
+		var pixels: PackedByteArray = (frame_data["image"] as Image).get_data()
+		var reached := _flood_white_from_sides(pixels, width, height)
+		for i in is_background.size():
+			is_background[i] = is_background[i] & reached[i]
+
+	for frame_data in frames:
+		var pixels: PackedByteArray = (frame_data["image"] as Image).get_data()
+		for i in is_background.size():
+			if is_background[i] == 1:
+				# Cor preta e transparente: o filtro da textura não puxa um contorno branco no traço.
+				pixels[i * 4] = 0
+				pixels[i * 4 + 1] = 0
+				pixels[i * 4 + 2] = 0
+				pixels[i * 4 + 3] = 0
+		frame_data["image"] = Image.create_from_data(width, height, false, Image.FORMAT_RGBA8, pixels)
+
+
+## Marca com 1 todo pixel branco ligado às laterais por outros pixels brancos.
+func _flood_white_from_sides(pixels: PackedByteArray, width: int, height: int) -> PackedByteArray:
+	var reached := PackedByteArray()
+	reached.resize(width * height)
+	var to_visit := PackedInt32Array()
+	for y in height:
+		to_visit.append(y * width)
+		to_visit.append(y * width + width - 1)
+
+	while not to_visit.is_empty():
+		var index: int = to_visit[to_visit.size() - 1]
+		to_visit.resize(to_visit.size() - 1)
+		if reached[index] == 1 or not _is_white(pixels, index):
+			continue
+		reached[index] = 1
+		var x := index % width
+		if x > 0:
+			to_visit.append(index - 1)
+		if x < width - 1:
+			to_visit.append(index + 1)
+		if index >= width:
+			to_visit.append(index - width)
+		if index + width < reached.size():
+			to_visit.append(index + width)
+	return reached
+
+
+func _is_white(pixels: PackedByteArray, index: int) -> bool:
+	var offset := index * 4
+	if pixels[offset + 3] == 0:
+		return true
+	return pixels[offset] >= 240 and pixels[offset + 1] >= 240 and pixels[offset + 2] >= 240

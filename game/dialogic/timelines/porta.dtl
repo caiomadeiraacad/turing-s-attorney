@@ -1,10 +1,10 @@
 # Porta do apartamento 12. Com a chave, abre sozinha: rende uma anomalia e entra no apartamento.
 if not Inventory.has("chave_apartamento"):
 	Pericles: A porta do apartamento 12. Parece trancada.
-	Pericles (pensando): Não vou sair forçando a porta... Deve ter uma chave escondida por aqui.
+	Pericles (pensando): Que tipo de animal eu sou? Não vou sair forçando a porta... Deve ter uma chave escondida por aqui.
 elif not GameState.has_flag("abriu_porta"):
 	Pericles (normal): Vou usar a chave que estava debaixo do tapete.
-	Pericles (objecao): Ué?! Mal encostei a chave na fechadura e a porta abriu sozinha.
+	Pericles (objecao): Ué?! Mal encostei a chave na fechadura e a porta abriu sozinha. Deve ser tecnologia nova.
 	Pericles (pensando): Nem girei a chave, nem toquei na maçaneta. Mais uma anomalia.
 	[signal arg="give_item:porta_sozinha"]
 	[signal arg="set_flag:abriu_porta"]

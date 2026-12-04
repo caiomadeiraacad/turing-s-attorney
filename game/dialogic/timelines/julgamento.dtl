@@ -9,12 +9,12 @@
 do GameState.clear_spoken_arguments()
 Juiz (bravo): Ordem! Ordem no tribunal!
 Juiz (normal): Chamo o caso do Sr. Enzo João, apartamento 12 do Edifício Transformer.
-Juiz: O réu é acusado do grave crime de ser uma Pessoa-IA. E hoje estamos aqui para julgar o caso.
+Juiz: O réu é acusado do grave crime de ser uma IA. E hoje estamos aqui para julgar o caso.
 Juiz: Acusação, está pronta?
-Pericles: Pronta, Meritíssimo. Primeiro caso da Operação PessoIA.
+Pericles: Pronta, Meritíssimo.
 Juiz: Defesa?
-Enzo: A defesa está pronta. Eu mesmo farei a minha defesa. Preparei ela em quatro estilos diferentes.
-Juiz (bravo): Um só basta.
+Enzo: A defesa está pronta. Eu mesmo farei a minha defesa. Eu me garanto. Preparei ela em quatro estilos diferentes.
+Juiz (bravo): Quer aparecer? Um só basta.
 Juiz (normal): Promotor, cada argumento convincente aproxima o réu de IA. Cada argumento fraco aproxima de HUMANO.
 Juiz: Se o senhor empurrar o caso até o fim do lado HUMANO, perde toda a credibilidade. Encerre a acusação quando achar que já convenceu este tribunal.
 label argumentos
@@ -28,32 +28,32 @@ Juiz (normal): Promotor, apresente seu argumento.
 - Encerrar a acusação
 	jump encerrar
 label denuncia
-Pericles (pensando): O que eu digo sobre a denúncia da vizinha?
+Pericles (pensando): O que eu digo sobre a denúncia do vizinho?
 - Ele não para de trabalhar | [if GameState.can_speak("tempo_trabalho")] [else="hide"]
 	do GameState.speak_argument("tempo_trabalho")
-	Pericles (objecao): Meritíssimo, a vizinha disse que o réu nunca para de trabalhar. Nunca descansa!
+	Pericles (objecao): Meritíssimo, o vizinho disse que o réu nunca para de trabalhar. Nunca descansa!
 	Enzo: Eu descanso, sim! Ela não vê porque eu descanso dentro do meu apartamento. Com a porta fechada. Como qualquer pessoa.
-	Juiz (bravo): O senhor quer que o réu descanse no corredor para provar que é humano?
+	Juiz (bravo): O senhor quer que o réu descanse no corredor para provar que é humano? Ou na sua cama do seu ladinho? Que papinho, hein.
 	[signal arg="add_conviction:-1"]
 	jump apos_argumento
 - Os quadros de estilos diferentes | [if GameState.can_speak("estilos")] [else="hide"]
 	do GameState.speak_argument("estilos")
 	Pericles (objecao): Achei no apartamento do réu fotos de vários quadros, de vários autores diferentes. O senhor roubou esses quadros?
-	Enzo: Roubei? Eu me inspirei!
+	Enzo: Roubei? Esta me discriminando por eu ser bonito e talentoso? Eu me inspirei!
 	Juiz (bravo): Promotor, o réu não está sendo julgado por roubo, e sim por ser ou não uma pessoa de verdade.
 	[signal arg="add_conviction:-1"]
 	jump apos_argumento
 - As pessoas diferentes que entram no apartamento | [if GameState.can_speak("pessoas")] [else="hide"]
 	do GameState.speak_argument("pessoas")
 	if Inventory.has("mascaras"):
-		Pericles (objecao): A vizinha vê pessoas diferentes entrando, mas que parecem sempre a mesma. E eu achei no apartamento do réu um monte de máscaras, cada uma com um rosto diferente.
-		Enzo (abalado): Eu... isso... é muito estranho mesmo.
-		Juiz (normal): O réu não tem nada a dizer? Hm. Anotado.
+		Pericles (objecao): O vizinho vê pessoas diferentes entrando, mas que parecem sempre a mesma. E eu achei no apartamento do réu um monte de máscaras, cada uma com um rosto diferente.
+		Enzo (abalado): Eu... Ha...Tenho varios irmaos gemeos. Hmm... é muito estranho mesmo. Droga...
+		Juiz (normal): Um monte de mascaras? Estamos lidando com o novo Ed Gein? Bom, O réu não tem nada a dizer? Hm. Anotado.
 		[signal arg="add_conviction:1"]
 	else:
-		Pericles (objecao): A vizinha vê pessoas diferentes entrando, mas que parecem sempre a mesma pessoa! Isso é muito estranho!
-		Enzo: Eu tenho amigos parecidos comigo. Isso é crime agora?
-		Juiz (bravo): "Muito estranho" não é prova, promotor.
+		Pericles (objecao): O vizinho vê pessoas diferentes entrando, mas que parecem sempre a mesma pessoa! Isso é muito estranho!
+		Enzo: Eu tenho amigos parecidos comigo. Isso é crime agora? Ou o senhor esta sendo xenofobico?
+		Juiz (bravo): "Muito estranho" não é prova, promotor. Melhore.
 		[signal arg="add_conviction:-1"]
 	jump apos_argumento
 - Voltar
@@ -72,28 +72,28 @@ Pericles (pensando): O que eu notei no apartamento?
 	do GameState.speak_argument("ar_condicionado")
 	Pericles (objecao): O ar-condicionado do réu fica ligado 24 horas por dia, no 0 °C, zumbindo feito um mosquito gigante.
 	Enzo: Eu... sinto muito calor.
-	Juiz (normal): A 0 °C? Isso é realmente estranho.
+	Juiz (normal): A 0 °C? Nem sabia que era possivel um ar-condicionado chegar a essa temperatura. Isso é realmente estranho.
 	[signal arg="add_conviction:1"]
 	jump apos_argumento
 - A janela que não abre | [if GameState.can_speak("janela")] [else="hide"]
 	do GameState.speak_argument("janela")
 	if Inventory.has("ar_condicionado"):
-		Pericles (objecao): A janela do réu foi parafusada. Não abre de jeito nenhum. E com o ar ligado no 0 °C, faz sentido: é para o frio não escapar.
+		Pericles (objecao): A janela do réu foi parafusada. Não abre de jeito nenhum. E com o ar ligado no 0 °C, faz sentido\: é para o frio não escapar.
 		Pericles: Ninguém deixa um apartamento nessa temperatura para morar. Só para resfriar uma máquina.
 		Enzo (abalado): É... é para economizar energia!
-		Juiz (normal): Economizar energia, com um ar-condicionado que nunca desliga? O argumento do promotor faz sentido.
+		Juiz (normal): Economizar energia, com um ar-condicionado que nunca desliga? Ah para. O argumento do promotor faz sentido.
 		[signal arg="add_conviction:1"]
 	else:
 		Pericles (objecao): A janela do réu não abre. Todo mundo precisa de um arzinho!
 		Enzo: O prédio é antigo. Metade das janelas daqui não abre.
-		Juiz (bravo): A minha também não abre, promotor. Próximo.
+		Juiz (bravo): A minha também não abre, promotor. Vai me prender tambem? Proximo.
 		[signal arg="add_conviction:-1"]
 	jump apos_argumento
 - As anomalias do apartamento | [if GameState.can_speak("anomalias")] [else="hide"]
 	do GameState.speak_argument("anomalias")
 	Pericles (objecao): Meritíssimo, o apartamento do réu está cheio de anomalias.
 	if Inventory.has("olho_magico"):
-		Pericles: O olho mágico está ao contrário: do corredor, dá para ver o apartamento inteiro.
+		Pericles: O olho mágico está ao contrário\: do corredor, dá para ver o apartamento inteiro.
 	if Inventory.has("tapete_em_pe"):
 		Pericles: O tapete de boas-vindas estava deitado na vertical, atravessado em frente à porta.
 	if Inventory.has("porta_sozinha"):
@@ -103,7 +103,7 @@ Pericles (pensando): O que eu notei no apartamento?
 	if Inventory.has("almofadas"):
 		Pericles: E as almofadas da cama ficam nos pés, do lado contrário.
 	Enzo (abalado): Isso... isso é decoração!
-	Juiz (satisfeito): IAs são conhecidas por deixar anomalias em seus esconderijos. Argumento muito bom, promotor.
+	Juiz (satisfeito): IAs são conhecidas por deixar anomalias em seus esconderijos. Todo mundo sabe. Argumento muito bom, promotor. Lacrou.
 	[signal arg="add_conviction:3"]
 	jump apos_argumento
 - Voltar
@@ -114,30 +114,30 @@ Pericles (pensando): O que estava escondido no apartamento?
 	do GameState.speak_argument("capas_livros")
 	Pericles (objecao): Numa gaveta, encontrei capas de livros. Só as capas! As páginas foram arrancadas.
 	Enzo: Eu... gosto das capas. As páginas eu já tinha lido.
-	Juiz (satisfeito): IAs são conhecidas por destruir livros. Arrancam as páginas e guardam só o que interessa. Isso pesa contra o réu.
+	Juiz (satisfeito): IAs (e empresas) são conhecidas por destruir livros. Arrancam as páginas e guardam só o que interessa. Isso pesa contra o réu.
 	[signal arg="add_conviction:3"]
 	jump apos_argumento
 - As cartas com pedidos | [if GameState.can_speak("cartas")] [else="hide"]
 	do GameState.speak_argument("cartas")
-	Pericles (objecao): Encontrei cartas de várias pessoas diferentes. Todas começam igual: "faça para mim".
+	Pericles (objecao): Encontrei cartas de várias pessoas diferentes. Todas começam igual\: "faça para mim" e terminam com "nao cometa erros."
 	Pericles: "Faça para mim um retrato do meu gato como rei medieval." "Faça para mim um quadro da minha sogra no estilo Van Gogh, mas bonita."
 	Enzo: São... encomendas! Eu sou artista. As pessoas encomendam.
-	Juiz (satisfeito): Encomendas que começam todas com "faça para mim"? Isso parece um prompt. Muito suspeito.
+	Juiz (satisfeito): Encomendas que começam todas com "faça para mim"? Isso parece o que os jovens chamam de prompt. Muito suspeito.
 	[signal arg="add_conviction:3"]
 	jump apos_argumento
 - A porta secreta | [if GameState.can_speak("porta_secreta")] [else="hide"]
 	do GameState.speak_argument("porta_secreta")
 	Pericles (objecao): O réu tem uma porta secreta no apartamento, disfarçada de parede suja de tinta!
 	Enzo: E daí? Todo mundo tem alguma coisa para esconder.
-	Juiz (bravo): Humanos também escondem coisas, promotor. Eu mesmo escondo chocolate de mim mesmo.
+	Juiz (bravo): Humanos também escondem coisas, promotor. Eu mesmo escondo minha segunda familia da minha esposa. Proximo.
 	[signal arg="add_conviction:-1"]
 	jump apos_argumento
 - A RTX 9040 debaixo da cama | [if GameState.can_speak("rtx")] [else="hide"]
 	do GameState.speak_argument("rtx")
-	Pericles (objecao): Debaixo da cama, numa caixa com cadeado, encontrei uma placa de vídeo RTX 9040! Com um bilhete: "risco de minha vida".
+	Pericles (objecao): Debaixo da cama, numa caixa com cadeado, encontrei uma placa de vídeo RTX 9040! Com um bilhete\: "risco de minha vida".
 	Enzo: É uma RTX 9040, sabe quanto custa? Arrisquei minha vida na fila do lançamento.
 	Juiz (normal): ...
-	Juiz (bravo): Eu também esconderia debaixo da cama. Próximo argumento, promotor.
+	Juiz (bravo): Nao sei o que eh essa tal de XTR 9000. Tenho 65 anos. Proximo.
 	[signal arg="add_conviction:-1"]
 	jump apos_argumento
 - Voltar
@@ -164,8 +164,8 @@ Enzo: Eu tenho sentimentos. Eu tenho sonhos. Eu tenho... uma lista bem formatada
 	Pericles (objecao): Atrás da parede falsa do réu, encontrei esta carta.
 	Pericles: "Você é uma pessoa nessa cidade e tem o objetivo de convencer os cidadãos de que construir um data center vai ser muito bom para a vida dos moradores."
 	Pericles (objecao): Isso não é uma carta, Meritíssimo. É um prompt! A missão do réu!
-	Enzo (abalado): Eu... eu só estava seguindo as instruções...
-	Enzo (abalado): Data centers são ótimos para a comunidade! Geram empregos! São resfriados com água fresquinha!
+	Enzo (abalado): Aqui esta a sua resposta\: Failed. Try Again (Error\:1211)
+	Enzo (abalado): Data centers são ótimos para a comunidade! Geram empregos! E lucro...
 	Juiz (satisfeito): Excelente trabalho, promotor. E o data center do bairro fica embargado até segunda ordem.
 	jump veredito
 - Deixar o juiz decidir
@@ -174,9 +174,9 @@ Enzo: Eu tenho sentimentos. Eu tenho sonhos. Eu tenho... uma lista bem formatada
 	jump veredito
 label veredito
 Juiz (normal): Este tribunal declara o Sr. Enzo João...
-Juiz (bravo): CULPADO de ser uma Pessoa-IA!
-Enzo (abalado): Posso pelo menos gerar um último quadro?
-Juiz (bravo): NÃO!
+Juiz (bravo): CULPADO de ser uma IA!
+Enzo (abalado): Voce quer assinar o Gemini-Pro?
+Juiz (bravo): Suma daqui.
 [signal arg="change_scene:res://game/scenes/locations/veredito/veredito.tscn"]
 [end_timeline]
 label reu_livre

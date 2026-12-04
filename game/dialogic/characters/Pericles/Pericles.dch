@@ -19,7 +19,7 @@
 &"portraits": {
 "normal": {
 "export_overrides": {
-"image": "\"res://game/dialogic/characters/Pericles/pericles_normal.png\""
+"image": "\"res://game/dialogic/characters/Pericles/pericles_normal.gif\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -28,7 +28,7 @@
 },
 "objecao": {
 "export_overrides": {
-"image": "\"res://game/dialogic/characters/Pericles/pericles_objecao.png\""
+"image": "\"res://game/dialogic/characters/Pericles/pericles_objecao.gif\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -37,7 +37,7 @@
 },
 "sem_graca": {
 "export_overrides": {
-"image": "\"res://game/dialogic/characters/Pericles/pericles_sem_graca.png\""
+"image": "\"res://game/dialogic/characters/Pericles/pericles_sem_graca.gif\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -46,7 +46,7 @@
 },
 "pensando": {
 "export_overrides": {
-"image": "\"res://game/dialogic/characters/Pericles/pericles_pensando.png\""
+"image": "\"res://game/dialogic/characters/Pericles/pericles_pensando.gif\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

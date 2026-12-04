@@ -17,7 +17,7 @@ const TITLE_FONT_SIZE := 88
 ## Escala final do zoom lento sobre a imagem ou o vídeo.
 @export var zoom: float = 1.08
 
-@onready var _image: TextureRect = %Image
+@onready var _image: AnimatedTextureRect = %Image
 @onready var _video: VideoStreamPlayer = %Video
 @onready var _caption_band: Control = %CaptionBand
 @onready var _caption: Label = %Caption
@@ -82,9 +82,12 @@ func _play(index: int) -> void:
 	_sequence.tween_property(_fade, "color:a", 0.0, fade_time)
 	_sequence.tween_interval(maxf(slide.duration, 0.0))
 	_sequence.tween_callback(_leave)
+	# O GIF já se mexe sozinho e ocupa a altura toda da tela: com zoom, as bordas do desenho seriam cortadas.
+	var is_gif := media == _image and slide.image is SpriteFrames
 	if media != null:
 		media.pivot_offset = media.size * 0.5
 		media.scale = Vector2.ONE
+	if media != null and not is_gif:
 		_zoom_tween = create_tween()
 		_zoom_tween.tween_property(media, "scale", Vector2.ONE * zoom, slide.duration + fade_time * 2.0)
 
@@ -103,7 +106,12 @@ func _show(slide: IntroSlide) -> Control:
 		_video.play()
 		media = _video
 	elif has_image:
-		_image.texture = slide.image
+		_image.set_visual(slide.image)
+		# Foto cobre a tela e perde as bordas. GIF do WigglyPaint aparece inteiro, com faixas pretas dos lados.
+		if slide.image is SpriteFrames:
+			_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		else:
+			_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		_image.material = _grayscale if slide.grayscale else null
 		media = _image
 	_caption.text = slide.text

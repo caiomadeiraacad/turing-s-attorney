@@ -1,6 +1,6 @@
 Pericles: O olho mágico da porta. Vou dar uma espiada...
-Pericles (objecao): Ué?! Daqui de fora eu consigo ver quase o apartamento inteiro!
-Pericles (pensando): Uma geladeira, uma cama, uma mesa de jantar... e uma parede toda suja de tinta.
+Pericles (objecao): Daqui de fora eu consigo ver quase o apartamento inteiro! Ah para...
+Pericles (pensando): Uma geladeira, uma cama, uma mesa de jantar... e uma parede toda suja de tinta. Que lugar desagradavel.
 Pericles (pensando): O olho mágico está ao contrário. Normalmente é quem está dentro que espia quem está fora. Anomalia.
 [signal arg="give_item:olho_magico"]
 [signal arg="set_flag:viu_olho_magico"]

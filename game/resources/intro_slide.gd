@@ -4,8 +4,10 @@ extends Resource
 ## Um quadro da abertura. Com imagem ou vídeo, o texto aparece como legenda embaixo.
 ## Sem nenhum dos dois, o fundo fica preto e o texto vai para o meio da tela.
 
-## Imagem de fundo, esticada para cobrir a tela. O que sobra nas bordas é cortado.
-@export var image: Texture2D
+## Imagem de fundo: uma imagem comum ou um .gif.
+## Imagem comum: esticada para cobrir a tela, o que sobra nas bordas é cortado.
+## GIF: aparece inteiro, com faixas pretas dos lados.
+@export var image: Resource
 ## Vídeo de fundo, sempre sem som. Com vídeo, a imagem é ignorada.
 @export var video: VideoStream
 ## Texto do quadro.

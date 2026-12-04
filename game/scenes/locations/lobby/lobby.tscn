@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cmbol2lbxswik"]
 
 [ext_resource type="Script" uid="uid://demms3tchpq4x" path="res://game/scripts/location.gd" id="1_y4idt"]
-[ext_resource type="Texture2D" uid="uid://swnqhnme15k6" path="res://game/scenes/locations/lobby/pngtree-modern-hotel-lobby-with-elegant-reception-desk-and-luxurious-decor-picture-image_16535130.jpg" id="2_dao56"]
-[ext_resource type="Texture2D" uid="uid://bgdlihp5bf433" path="res://game/dialogic/characters/Testemunha/porteiro_normal.png" id="3_ugk6w"]
+[ext_resource type="Texture2D" path="res://game/scenes/locations/lobby/lobby.png" id="2_dao56"]
+[ext_resource type="SpriteFrames" path="res://game/dialogic/characters/Testemunha/porteiro_de_longe.gif" id="3_ugk6w"]
 [ext_resource type="Script" uid="uid://nvjkgra5sq1n" path="res://game/scripts/exit_arrow.gd" id="4_ugk6w"]
 [ext_resource type="Script" uid="uid://dnv7r7qqb6ut1" path="res://game/scripts/texture_hotspot.gd" id="5_texhot"]
 [ext_resource type="Script" path="res://game/scripts/animated_texture_rect.gd" id="6_anim_rect"]
@@ -22,19 +22,20 @@ enter_timeline_once = true
 layout_mode = 0
 offset_right = 1283.0
 offset_bottom = 717.0
-texture = ExtResource("2_dao56")
 script = ExtResource("6_anim_rect")
+texture = ExtResource("2_dao56")
 
 [node name="Porteiro" type="TextureRect" parent="." unique_id=927729327]
 layout_mode = 0
-offset_left = 635.0
+offset_left = 654.0
 offset_top = 301.0
-offset_right = 849.0
+offset_right = 831.0
 offset_bottom = 576.0
 mouse_filter = 0
-texture = ExtResource("3_ugk6w")
 expand_mode = 1
+stretch_mode = 5
 script = ExtResource("5_texhot")
+animated_frames = ExtResource("3_ugk6w")
 timeline = "uid://6oowwidxr0ac"
 timeline_if_flag = "res://game/dialogic/timelines/porteiro_depois.dtl"
 flag = "pressionou_porteiro"

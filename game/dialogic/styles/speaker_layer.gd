@@ -7,18 +7,20 @@ extends DialogicLayoutLayer
 
 ## Câmera de cada personagem no tribunal: [fundo, bancada na frente do retrato].
 ## A chave é o nome do arquivo .dch, sem a extensão.
+## Caminhos carregados com load() na hora de mostrar. Aceita PNG ou .gif. Com .gif, preload daria
+## erro na primeira vez que o projeto abre, porque o script é lido antes de o Godot importar o .gif.
 const COURT_CAMERAS := {
 	"Juiz": [
-		preload("res://game/scenes/locations/tribunal/camera_juiz.svg"),
-		preload("res://game/scenes/locations/tribunal/bancada_juiz.svg"),
+		"res://game/scenes/locations/tribunal/camera_juiz.png",
+		"res://game/scenes/locations/tribunal/bancada_juiz.png",
 	],
 	"Pericles": [
-		preload("res://game/scenes/locations/tribunal/camera_promotoria.svg"),
-		preload("res://game/scenes/locations/tribunal/bancada_promotoria.svg"),
+		"res://game/scenes/locations/tribunal/camera_promotoria.png",
+		"res://game/scenes/locations/tribunal/bancada_promotoria.png",
 	],
 	"Enzo": [
-		preload("res://game/scenes/locations/tribunal/camera_reu.svg"),
-		preload("res://game/scenes/locations/tribunal/bancada_reu.svg"),
+		"res://game/scenes/locations/tribunal/camera_reu.png",
+		"res://game/scenes/locations/tribunal/bancada_reu.png",
 	],
 }
 
@@ -73,8 +75,8 @@ func _show_camera(camera: Array) -> void:
 	court_background.visible = not camera.is_empty()
 	court_desk.visible = not camera.is_empty()
 	if not camera.is_empty():
-		court_background.set_visual(camera[0])
-		court_desk.set_visual(camera[1])
+		court_background.set_visual(load(camera[0]))
+		court_desk.set_visual(load(camera[1]))
 	else:
 		court_background.set_visual(null)
 		court_desk.set_visual(null)

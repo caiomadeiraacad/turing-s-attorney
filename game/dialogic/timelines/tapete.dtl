@@ -1,5 +1,5 @@
 # Tapete de boas-vindas deitado na vertical em frente à porta, com a chave debaixo. Rende a chave e uma anomalia.
-Pericles (pensando): Um tapete de boas-vindas... deitado na vertical, virado de lado em frente à porta. Quem coloca um tapete assim?
+Pericles (pensando): Um tapete de boas-vindas... deitado na vertical, virado de lado em frente à porta. Quem coloca um tapete assim? Ele dever ser especial...
 Pericles (normal): Tem alguma coisa debaixo dele. Uma chave!
 [signal arg="give_item:chave_apartamento"]
 [signal arg="set_flag:pegou_chave"]

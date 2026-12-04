@@ -37,7 +37,7 @@ offset_bottom = 72.0
 theme_override_font_sizes/font_size = 20
 text = "Inventário"
 
-[node name="CourtButton" type="Button" parent="HUD"]
+[node name="CourtButton" type="Button" parent="HUD" unique_id=2061025036]
 unique_name_in_owner = true
 visible = false
 anchors_preset = 3
@@ -54,16 +54,16 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 20
 text = "Ir ao tribunal"
 
-[node name="CourtConfirm" type="ConfirmationDialog" parent="."]
+[node name="InventoryPanel" parent="HUD" unique_id=647860841 instance=ExtResource("2_inventory")]
+unique_name_in_owner = true
+
+[node name="CourtConfirm" type="ConfirmationDialog" parent="." unique_id=583418172]
 unique_name_in_owner = true
 title = "Confirmar"
 ok_button_text = "Ir"
 dialog_text = "Ir ao tribunal agora? O julgamento começa e você não volta para investigar."
 dialog_autowrap = true
 cancel_button_text = "Ficar"
-
-[node name="InventoryPanel" parent="HUD" unique_id=647860841 instance=ExtResource("2_inventory")]
-unique_name_in_owner = true
 
 [node name="ConvictionLayer" type="CanvasLayer" parent="." unique_id=816019754]
 layer = 50
