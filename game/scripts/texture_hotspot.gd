@@ -1,5 +1,6 @@
+@tool
 class_name TextureHotspot
-extends TextureRect
+extends AnimatedTextureRect
 
 ## Timeline reproduzida quando [member flag] não está definida.
 @export_file("*.dtl") var timeline: String = ""
@@ -28,6 +29,9 @@ var _pressed_inside := false
 
 
 func _ready() -> void:
+	super()
+	if Engine.is_editor_hint():
+		return
 	focus_mode = Control.FOCUS_NONE
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_ARROW
@@ -38,6 +42,8 @@ func _ready() -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
 	if not (event is InputEventMouseButton):
 		return
 	var mouse := event as InputEventMouseButton

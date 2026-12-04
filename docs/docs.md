@@ -38,7 +38,8 @@ O caminho do jogo, fase por fase, está em [Fluxo do jogo](#fluxo-do-jogo), no f
 | [SceneExit](#sceneexit) | `Interaction` | Saída para outro local |
 | [ExitArrow](#exitarrow) | `SceneExit` | Seta para outro local |
 | [NoteInteraction](#noteinteraction) | `Interaction` | Nota clicável que abre no leitor |
-| [FlagProp](#flagprop) | `TextureRect` | Elemento visual controlado por flags |
+| [AnimatedTextureRect](#animatedtexturerect) | `TextureRect` | Textura estática ou animação `SpriteFrames` (`.gif`) |
+| [FlagProp](#flagprop) | `AnimatedTextureRect` | Elemento visual controlado por flags |
 | [InventoryPanel](#inventorypanel) | `Control` | Painel do inventário |
 | [ItemToast](#itemtoast) | `PanelContainer` | Aviso de item ou argumento |
 | [ConvictionBar](#convictionbar) | `Control` | Barra de convicção no julgamento |
@@ -738,7 +739,7 @@ Botão que abre uma timeline do Dialogic.
 
 As propriedades ficam no inspetor. O clique chama `DialogueDirector.start()` com a timeline escolhida. Uma conversa nova é um `.dtl` em `res://game/dialogue/timelines/`, colocado em `timeline`.
 
-`texture` desenha um asset no retângulo do nó. Posicione e redimensione o controle no editor; a imagem preenche essa área e acompanha o tamanho. Sem textura, o botão não desenha caixa nem imagem, e o clique continua na área. O script é `@tool`, então a imagem aparece no editor ao atribuir a textura. Se o nó ainda não tem tamanho, o retângulo assume o tamanho da imagem.
+`texture` desenha um asset no retângulo do nó. Posicione e redimensione o controle no editor; a imagem preenche essa área e acompanha o tamanho. Sem textura, o botão não desenha caixa nem imagem, e o clique continua na área. O script é `@tool`, então a imagem aparece no editor ao atribuir a textura. Se o nó ainda não tem tamanho, o retângulo assume o tamanho da imagem. Se `animated_frames` estiver preenchido (um `.gif` importado ou `SpriteFrames` `.tres`), a animação substitui `texture` e toca no editor e no jogo.
 
 O cursor de `Interaction` troca enquanto o ponteiro está dentro do botão. A cor do ícone fica branca em todo estado, inclusive com o botão desativado durante o diálogo.
 
@@ -749,6 +750,9 @@ A mesa do escritório usa `timeline` = `pegar_distintivo.dtl`. A testemunha do s
 | Tipo | Propriedade | Valor padrão |
 | --- | --- | --- |
 | Texture2D | texture | `null` |
+| SpriteFrames | animated_frames | `null` |
+| StringName | animation_name | `&"default"` |
+| float | animation_speed_scale | `1.0` |
 | String | timeline | `""` |
 | String | timeline_if_flag | `""` |
 | String | flag | `""` |
@@ -944,6 +948,9 @@ Na primeira vez em que o jogador fecha o leitor depois de abrir esta nota, grava
 | Tipo | Propriedade | Valor padrão |
 | --- | --- | --- |
 | Array[NotePage] | pages | `[]` |
+| SpriteFrames | animated_frames | `null` |
+| StringName | animation_name | `&"default"` |
+| float | animation_speed_scale | `1.0` |
 | String | required_flag | `""` |
 | String | read_flag | `""` |
 | String | read_timeline | `""` |
@@ -970,13 +977,44 @@ Timeline aberta com `DialogueDirector.start()` junto com `read_flag`. O export a
 
 ---
 
-# FlagProp
+# AnimatedTextureRect
 
 **Herda:** [TextureRect](https://docs.godotengine.org/en/stable/classes/class_texturerect.html) **<** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) **<** [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) **<** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) **<** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
+**Script:** `res://game/scripts/animated_texture_rect.gd`
+
+`TextureRect` com suporte opcional a `SpriteFrames` (como arquivos `.gif` importados pelo plugin `addons/gif_importer/`).
+
+## Descrição
+
+Quando `animated_frames` está vazio, comporta-se como um `TextureRect` comum exibindo `texture`. Quando `animated_frames` recebe um `.gif` importado ou um `SpriteFrames` `.tres`, avança os quadros automaticamente (pausando quando o nó fica invisível). Usado nos fundos dos locais (`casa`, `office`, `lobby`, `corredor`, `apartamento`, `tribunal`), nas câmeras do tribunal (`CourtBackground`/`CourtDesk`) e como base de `FlagProp` e `TextureHotspot` (incluindo o `Porteiro` em `lobby.tscn`).
+
+## Propriedades
+
+| Tipo | Propriedade | Valor padrão |
+| --- | --- | --- |
+| SpriteFrames | animated_frames | `null` |
+| StringName | animation_name | `&"default"` |
+| float | animation_speed_scale | `1.0` |
+| bool | autoplay | `true` |
+
+## Métodos
+
+| Tipo de retorno | Método |
+| --- | --- |
+| void | set_visual(resource: Resource) |
+| void | play_animation() |
+| void | stop_animation() |
+
+---
+
+# FlagProp
+
+**Herda:** [AnimatedTextureRect](#animatedtexturerect) **<** [TextureRect](https://docs.godotengine.org/en/stable/classes/class_texturerect.html) **<** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) **<** [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) **<** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) **<** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
 **Script:** `res://game/scripts/flag_prop.gd`
 
-Elemento visual de um local cuja visibilidade segue flags do `GameState`. Ignora cliques (`MOUSE_FILTER_IGNORE`) para não bloquear hotspots.
+Elemento visual de um local cuja visibilidade segue flags do `GameState`. Aceita `texture` estática ou `animated_frames` (`.gif` / `SpriteFrames`). Ignora cliques (`MOUSE_FILTER_IGNORE`) para não bloquear hotspots.
 
 ## Descrição
 
@@ -1098,7 +1136,7 @@ As trocas são cortes secos: `dialogic/animations/join_default_length`, `leave_d
 
 ### Dictionary COURT_CAMERAS
 
-Câmera de cada personagem no julgamento. A chave é o nome do `.dch`; o valor é `[fundo, bancada]`.
+Câmera de cada personagem no julgamento. A chave é o nome do `.dch`; o valor é `[fundo, bancada]`. Cada entrada aceita `Texture2D` (PNG/SVG) ou `SpriteFrames` (`.gif` importado / `.tres`).
 
 | Personagem | Fundo | Bancada |
 | --- | --- | --- |
@@ -1114,18 +1152,29 @@ Flag que liga as câmeras.
 
 ## Poses
 
-Cada pose é um PNG com fundo transparente na pasta do personagem, registrado no `.dch`:
+Cada pose pode ser uma imagem estática (PNG/SVG/WebP/JPG) ou uma animação (`.gif` importado pelo plugin `addons/gif_importer/` ou `SpriteFrames` `.tres`) na pasta do personagem, registrada no `.dch`:
 
 | Personagem | Poses (a primeira é a padrão) |
 | --- | --- |
-| Pericles | `normal`, `objecao`, `sem_graca`, `pensando` |
+| Pericles | `normal`, `objecao`, `sem_graca`, `pensando`, `teste` (`.gif` de exemplo) |
 | Juiz | `normal`, `bravo`, `satisfeito` |
 | Enzo | `normal`, `abalado` |
 | Testemunha | `normal`, `nervoso` |
 
 Os retratos do Enzo (`enzo_normal.png` e `enzo_abalado.png`) ainda são a arte provisória herdada do réu anterior.
 
-O retrato é escalado para a altura da tela (720) e alinhado embaixo, no centro. Os PNGs atuais têm 1280×720, com o personagem já enquadrado. Para trocar uma arte, basta substituir o PNG com o mesmo nome. Para criar uma pose nova: coloque o PNG na pasta, adicione o retrato no editor de personagens do Dialogic e use `Nome (pose): fala` na timeline.
+A cena padrão de retratos do Dialogic é `res://game/dialogic/portraits/animated_portrait.tscn` (`dialogic/portraits/default_portrait` no `project.godot`). O retrato é escalado para a altura da tela (720) e alinhado embaixo, no centro. Os PNGs atuais têm 1280×720, com o personagem já enquadrado.
+
+Para criar ou trocar uma pose com `.gif`:
+1. Coloque o `.gif` na pasta do personagem — o plugin `GIF Importer` (`addons/gif_importer/`) importa o arquivo automaticamente como `SpriteFrames` (com opções de `loop_mode`, `default_frame_delay` e `speed_scale` no dock Import).
+2. No editor de personagens do Dialogic, selecione o `.gif` no campo `Image` da pose (ou aponte o caminho no `.dch`).
+3. Opcionalmente, na seção `Settings` da pose, configure:
+   - `animate_only_while_talking`: `false` (padrão) toca em loop contínuo; `true` anima apenas enquanto o texto da fala está sendo revelado e pausa no `idle_frame` ao terminar (estilo Ace Attorney).
+   - `idle_frame`: quadro exibido quando pausado entre falas.
+   - `animation_name`: animação do `SpriteFrames` (em GIFs importados é `"default"`).
+   - `speed_scale`: multiplicador de velocidade para aquela pose.
+
+Nota: o formato `.gif` limita cada quadro a 256 cores e transparência binária (1 bit, sem semitransparência suave nas bordas). Quando uma animação precisar de canal alpha completo, basta usar um `SpriteFrames` `.tres` com quadros PNG no mesmo campo `Image`.
 
 ---
 

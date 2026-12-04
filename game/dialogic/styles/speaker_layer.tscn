@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/dialogic/styles/speaker_layer.gd" id="1_layer"]
 [ext_resource type="Script" uid="uid://d0ptqnbudhkyj" path="res://addons/dialogic/Modules/Character/node_portrait_container.gd" id="2_container"]
 [ext_resource type="Script" uid="uid://diexbgvrksk2k" path="res://addons/dialogic/Resources/flex_vector.gd" id="3_flex"]
+[ext_resource type="Script" path="res://game/scripts/animated_texture_rect.gd" id="4_anim_rect"]
 
 [sub_resource type="Resource" id="Resource_size"]
 script = ExtResource("3_flex")
@@ -41,6 +42,7 @@ grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 6
+script = ExtResource("4_anim_rect")
 
 [node name="SpeakerPortrait" type="Control" parent="."]
 layout_mode = 1
@@ -66,3 +68,4 @@ grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 6
+script = ExtResource("4_anim_rect")

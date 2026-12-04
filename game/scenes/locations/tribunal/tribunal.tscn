@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://demms3tchpq4x" path="res://game/scripts/location.gd" id="1_location"]
 [ext_resource type="Texture2D" path="res://game/scenes/locations/tribunal/tribunal.svg" id="2_bg"]
+[ext_resource type="Script" path="res://game/scripts/animated_texture_rect.gd" id="3_anim_rect"]
 
 [node name="Tribunal" type="Control"]
 layout_mode = 3
@@ -20,3 +21,4 @@ offset_bottom = 720.0
 mouse_filter = 2
 texture = ExtResource("2_bg")
 expand_mode = 1
+script = ExtResource("3_anim_rect")

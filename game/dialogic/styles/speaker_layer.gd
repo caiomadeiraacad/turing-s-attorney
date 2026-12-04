@@ -66,11 +66,15 @@ func _on_character_left(info: Dictionary) -> void:
 
 
 ## Sem câmera (fora do tribunal), fundo e bancada somem e aparece o local por trás.
+## Aceita tanto Texture2D (PNG/SVG) quanto SpriteFrames (.gif/.tres).
 func _show_camera(camera: Array) -> void:
-	var court_background := %CourtBackground as TextureRect
-	var court_desk := %CourtDesk as TextureRect
+	var court_background := %CourtBackground as AnimatedTextureRect
+	var court_desk := %CourtDesk as AnimatedTextureRect
 	court_background.visible = not camera.is_empty()
 	court_desk.visible = not camera.is_empty()
 	if not camera.is_empty():
-		court_background.texture = camera[0]
-		court_desk.texture = camera[1]
+		court_background.set_visual(camera[0])
+		court_desk.set_visual(camera[1])
+	else:
+		court_background.set_visual(null)
+		court_desk.set_visual(null)

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://nvjkgra5sq1n" path="res://game/scripts/exit_arrow.gd" id="5_arrow"]
 [ext_resource type="Script" path="res://game/scripts/flag_prop.gd" id="6_prop"]
 [ext_resource type="Texture2D" path="res://game/scenes/locations/corredor/chave_tapete.svg" id="7_key"]
+[ext_resource type="Script" path="res://game/scripts/animated_texture_rect.gd" id="8_anim_rect"]
 
 [node name="Corredor" type="Control" unique_id=1124090393]
 layout_mode = 3
@@ -25,6 +26,7 @@ offset_bottom = 720.0
 mouse_filter = 2
 texture = ExtResource("2_bg")
 expand_mode = 1
+script = ExtResource("8_anim_rect")
 
 [node name="ChaveTapete" type="TextureRect" parent="."]
 layout_mode = 0

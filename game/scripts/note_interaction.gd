@@ -4,6 +4,21 @@ extends Interaction
 
 ## Páginas desta nota, na ordem em que o leitor as mostra.
 @export var pages: Array[NotePage] = []
+## Animação opcional (.gif ou SpriteFrames .tres) exibida no ícone do botão.
+@export var animated_frames: SpriteFrames = null:
+	set(value):
+		animated_frames = value
+		_configure_animation()
+## Nome da animação dentro de [member animated_frames]. Em GIFs importados é "default".
+@export var animation_name: StringName = &"default":
+	set(value):
+		animation_name = value
+		_configure_animation()
+## Multiplicador de velocidade da animação.
+@export_range(0.1, 10.0, 0.05, "or_greater") var animation_speed_scale: float = 1.0:
+	set(value):
+		animation_speed_scale = value
+		_configure_animation()
 ## Esconde esta nota até o GameState ter esta flag.
 @export var required_flag: String = ""
 ## Gravada quando o jogador fecha o leitor depois de abrir esta nota.
@@ -11,19 +26,51 @@ extends Interaction
 ## Timeline aberta quando o jogador fecha esta nota pela primeira vez. Com [member read_flag] vazia, abre a cada vez.
 @export_file("*.dtl") var read_timeline: String = ""
 
+var _frames_player := SpriteFramesPlayer.new()
+
 
 func _enter_tree() -> void:
 	apply_resizable_icon()
+	_configure_animation()
 
 
 func _ready() -> void:
 	apply_resizable_icon()
+	_configure_animation()
 	if Engine.is_editor_hint():
 		return
 	super()
 	pressed.connect(_on_pressed)
 	GameState.flag_changed.connect(_on_flag_changed)
 	refresh_state()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED:
+		_update_process_state()
+
+
+func _process(delta: float) -> void:
+	if _frames_player.advance(delta):
+		icon = _frames_player.get_current_texture()
+	if not _frames_player.has_playable_frames():
+		set_process(false)
+
+
+func _configure_animation() -> void:
+	if animated_frames == null:
+		_frames_player.configure(null)
+		set_process(false)
+		return
+	var first_tex := _frames_player.configure(animated_frames, animation_name, animation_speed_scale)
+	if first_tex != null:
+		icon = first_tex
+		apply_resizable_icon()
+	_update_process_state()
+
+
+func _update_process_state() -> void:
+	set_process(is_visible_in_tree() and _frames_player.has_playable_frames())
 
 
 func refresh_state() -> void:

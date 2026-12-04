@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/dialogic/portraits/animated_portrait.gd" id="1_script"]
+
+[node name="AnimatedPortrait" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Portrait" type="Sprite2D" parent="."]
+centered = false
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="."]
+visible = false
+centered = false

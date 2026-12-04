@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://sqisom7qbg0p" path="res://game/scripts/hotspot.gd" id="3_hotspot"]
 [ext_resource type="Script" uid="uid://xovcehd60trc" path="res://game/scripts/scene_exit.gd" id="5_exit"]
 [ext_resource type="Texture2D" uid="uid://blrud4dkxbcww" path="res://game/scenes/locations/apartamento/parede_aberta.svg" id="6_wall"]
+[ext_resource type="Script" path="res://game/scripts/animated_texture_rect.gd" id="7_anim_rect"]
 
 [node name="Apartamento" type="Control" unique_id=1321329778]
 layout_mode = 3
@@ -24,6 +25,7 @@ offset_bottom = 720.0
 mouse_filter = 2
 texture = ExtResource("2_bg")
 expand_mode = 1
+script = ExtResource("7_anim_rect")
 
 [node name="PortaPorDentro" type="Button" parent="." unique_id=1458964023]
 layout_mode = 0

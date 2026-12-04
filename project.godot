@@ -78,6 +78,7 @@ layout/style_directory={
 glossary/default_case_sensitive=true
 layout/style_list=["res://game/dialogic/styles/textbox.tres"]
 layout/default_style="res://game/dialogic/styles/textbox.tres"
+portraits/default_portrait="res://game/dialogic/portraits/animated_portrait.tscn"
 variables={}
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
@@ -137,7 +138,7 @@ version_control/autoload_on_startup=true
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/gif_importer/plugin.cfg")
 
 [file_customization]
 

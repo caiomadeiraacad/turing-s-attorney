@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bgdlihp5bf433" path="res://game/dialogic/characters/Testemunha/porteiro_normal.png" id="3_ugk6w"]
 [ext_resource type="Script" uid="uid://nvjkgra5sq1n" path="res://game/scripts/exit_arrow.gd" id="4_ugk6w"]
 [ext_resource type="Script" uid="uid://dnv7r7qqb6ut1" path="res://game/scripts/texture_hotspot.gd" id="5_texhot"]
+[ext_resource type="Script" path="res://game/scripts/animated_texture_rect.gd" id="6_anim_rect"]
 
 [node name="Lobby" type="Control" unique_id=1111048883]
 layout_mode = 3
@@ -22,6 +23,7 @@ layout_mode = 0
 offset_right = 1283.0
 offset_bottom = 717.0
 texture = ExtResource("2_dao56")
+script = ExtResource("6_anim_rect")
 
 [node name="Porteiro" type="TextureRect" parent="." unique_id=927729327]
 layout_mode = 0
